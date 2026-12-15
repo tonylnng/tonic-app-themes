@@ -1,0 +1,78 @@
+{
+  "name": "tonic-app-themes",
+  "themeId": "app-theme-1",
+  "codename": "Signal",
+  "version": "1.0.0",
+  "origin": "tonylnng/aipc-digital-workspace",
+  "liveUrl": "https://app-theme.toniclab.ai",
+  "prefix": "app-theme-1-",
+  "tokens": "tokens/signal.tokens.json",
+  "bundleCss": "themes/app-theme-1/css/app-theme-1-all.css",
+  "cssLayers": [
+    "themes/app-theme-1/css/app-theme-1-tokens.css",
+    "themes/app-theme-1/css/app-theme-1-base.css",
+    "themes/app-theme-1/css/app-theme-1-shells.css",
+    "themes/app-theme-1/css/app-theme-1-components.css",
+    "themes/app-theme-1/css/app-theme-1-paper.css"
+  ],
+  "iconSprite": "themes/app-theme-1/icons/app-theme-1-icons.svg",
+  "agentDocs": {
+    "handbook": "AGENTS.md",
+    "llms": "llms.txt",
+    "skill": "skills/tonic-signal-theme/SKILL.md",
+    "principles": "docs/DESIGN_PRINCIPLES.md",
+    "adoption": "docs/ADOPTION_GUIDE.md"
+  },
+  "reviewApi": {
+    "list": "/api/comments",
+    "exportMarkdown": "/api/comments/export.md",
+    "authVerify": "/api/comments/auth/verify"
+  },
+  "shells": [
+    { "id": "dock", "name": "Focus Floating Dock", "attribute": "data-shell=\"dock\"" },
+    { "id": "sidebar", "name": "Enterprise Collapsible Sidebar", "attribute": "data-shell=\"sidebar\"" }
+  ],
+  "componentGroups": [
+    { "id": "buttons-and-controls", "doc": "docs/components/buttons-and-controls.md" },
+    { "id": "forms-and-validation", "doc": "docs/components/forms-and-validation.md" },
+    { "id": "data-display-and-tables", "doc": "docs/components/data-display-and-tables.md" },
+    { "id": "overlays-and-feedback", "doc": "docs/components/overlays-and-feedback.md" },
+    { "id": "navigation-and-shells", "doc": "docs/components/navigation-and-shells.md" },
+    { "id": "editorial-paper-and-ai", "doc": "docs/components/editorial-paper-and-ai.md" }
+  ],
+  "samplePages": [
+    { "slug": "master-maintenance", "route": "#/samples/master-maintenance", "reviewTargetId": "app-theme-1-sample-master-maintenance" },
+    { "slug": "header-details", "route": "#/samples/header-details", "reviewTargetId": "app-theme-1-sample-header-details" },
+    { "slug": "kanban", "route": "#/samples/kanban", "reviewTargetId": "app-theme-1-sample-kanban" },
+    { "slug": "scheduler", "route": "#/samples/scheduler", "reviewTargetId": "app-theme-1-sample-scheduler" },
+    { "slug": "html-editor", "route": "#/samples/html-editor", "reviewTargetId": "app-theme-1-sample-html-editor" },
+    { "slug": "notifications", "route": "#/samples/notifications", "reviewTargetId": "app-theme-1-sample-notifications" },
+    { "slug": "ai-agent-designer", "route": "#/samples/ai-agent-designer", "reviewTargetId": "app-theme-1-sample-ai-agent-designer" },
+    { "slug": "parameter-settings", "route": "#/samples/parameter-settings", "reviewTargetId": "app-theme-1-sample-parameter-settings" },
+    { "slug": "auth-rbac", "route": "#/samples/auth-rbac", "reviewTargetId": "app-theme-1-sample-auth-rbac" },
+    { "slug": "dashboard-report", "route": "#/samples/dashboard-report", "reviewTargetId": "app-theme-1-sample-dashboard-report" },
+    { "slug": "knowledge-library", "route": "#/samples/knowledge-library", "reviewTargetId": "app-theme-1-sample-knowledge-library" }
+  ],
+  "aiScenarios": [
+    { "id": "ai-01", "code": "AI-01", "doc": "docs/ai-scenarios/ai-01-grounded-rag-claim-verification.md", "route": "#/ai-scenarios/ai-01" },
+    { "id": "ai-02", "code": "AI-02", "doc": "docs/ai-scenarios/ai-02-multi-doc-contradiction-detector.md", "route": "#/ai-scenarios/ai-02" },
+    { "id": "ai-03", "code": "AI-03", "doc": "docs/ai-scenarios/ai-03-classification-gated-semantic-search.md", "route": "#/ai-scenarios/ai-03" },
+    { "id": "ai-04", "code": "AI-04", "doc": "docs/ai-scenarios/ai-04-executive-briefing-synthesizer.md", "route": "#/ai-scenarios/ai-04" },
+    { "id": "ai-05", "code": "AI-05", "doc": "docs/ai-scenarios/ai-05-action-approval-deck.md", "route": "#/ai-scenarios/ai-05" },
+    { "id": "ai-06", "code": "AI-06", "doc": "docs/ai-scenarios/ai-06-privacy-shield-egress-monitor.md", "route": "#/ai-scenarios/ai-06" },
+    { "id": "ai-07", "code": "AI-07", "doc": "docs/ai-scenarios/ai-07-low-confidence-human-handoff.md", "route": "#/ai-scenarios/ai-07" },
+    { "id": "ai-08", "code": "AI-08", "doc": "docs/ai-scenarios/ai-08-audit-trail-replay-inspector.md", "route": "#/ai-scenarios/ai-08" },
+    { "id": "ai-09", "code": "AI-09", "doc": "docs/ai-scenarios/ai-09-multi-agent-mission-journey.md", "route": "#/ai-scenarios/ai-09" },
+    { "id": "ai-10", "code": "AI-10", "doc": "docs/ai-scenarios/ai-10-agentic-swarm-parallel-monitor.md", "route": "#/ai-scenarios/ai-10" },
+    { "id": "ai-11", "code": "AI-11", "doc": "docs/ai-scenarios/ai-11-visual-agent-routine-composer.md", "route": "#/ai-scenarios/ai-11" },
+    { "id": "ai-12", "code": "AI-12", "doc": "docs/ai-scenarios/ai-12-tool-mcp-permission-gate.md", "route": "#/ai-scenarios/ai-12" },
+    { "id": "ai-13", "code": "AI-13", "doc": "docs/ai-scenarios/ai-13-inline-editorial-rewrite-translator.md", "route": "#/ai-scenarios/ai-13" },
+    { "id": "ai-14", "code": "AI-14", "doc": "docs/ai-scenarios/ai-14-document-to-form-extraction.md", "route": "#/ai-scenarios/ai-14" },
+    { "id": "ai-15", "code": "AI-15", "doc": "docs/ai-scenarios/ai-15-natural-language-table-query.md", "route": "#/ai-scenarios/ai-15" },
+    { "id": "ai-16", "code": "AI-16", "doc": "docs/ai-scenarios/ai-16-smart-scheduler-conflict-resolver.md", "route": "#/ai-scenarios/ai-16" },
+    { "id": "ai-17", "code": "AI-17", "doc": "docs/ai-scenarios/ai-17-incident-triage-root-cause.md", "route": "#/ai-scenarios/ai-17" },
+    { "id": "ai-18", "code": "AI-18", "doc": "docs/ai-scenarios/ai-18-anomaly-detection-explainability.md", "route": "#/ai-scenarios/ai-18" },
+    { "id": "ai-19", "code": "AI-19", "doc": "docs/ai-scenarios/ai-19-model-gateway-vram-routing.md", "route": "#/ai-scenarios/ai-19" },
+    { "id": "ai-20", "code": "AI-20", "doc": "docs/ai-scenarios/ai-20-feedback-memory-promotion-eval.md", "route": "#/ai-scenarios/ai-20" }
+  ]
+}

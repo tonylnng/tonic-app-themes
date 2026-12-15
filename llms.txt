@@ -1,0 +1,58 @@
+# Tonic App Themes (`app-theme-1` · Opus 5.5 Signal)
+
+> Standardized multi-application UI design system, 11 enterprise sample pages, and 20 AI UX scenarios.
+> Core principle: "Colour carries meaning, never decoration."
+> All theme CSS classes, Docker services, and review targets use the `app-theme-1-` prefix.
+
+## Key Machine & Agent Entrypoints
+- [AGENTS.md](https://app-theme.toniclab.ai/AGENTS.md): Complete vendor-neutral agent specification and design laws.
+- [manifest.json](https://app-theme.toniclab.ai/manifest.json): Structured JSON registry of CSS layers, components, sample pages, and AI scenarios.
+- [tokens/signal.tokens.json](https://app-theme.toniclab.ai/tokens/signal.tokens.json): W3C DTCG design tokens (Dark, Light, Paper, Signal, Classification, Agents, Density).
+- [themes/app-theme-1/css/app-theme-1-all.css](https://app-theme.toniclab.ai/themes/app-theme-1/css/app-theme-1-all.css): Zero-dependency drop-in stylesheet.
+- [skills/tonic-signal-theme/SKILL.md](https://app-theme.toniclab.ai/skills/tonic-signal-theme/SKILL.md): Portable Agent Skill for adopting app-theme-1 in any project.
+- [api/comments/export.md](https://app-theme.toniclab.ai/api/comments/export.md): Live human review comments formatted for agents.
+
+## Documentation
+- [docs/DESIGN_PRINCIPLES.md](https://app-theme.toniclab.ai/docs/DESIGN_PRINCIPLES.md): Signal color rules, contrast, anti-patterns, HITL & CRUD guidelines.
+- [docs/ADOPTION_GUIDE.md](https://app-theme.toniclab.ai/docs/ADOPTION_GUIDE.md): Drop-in guides for Vanilla HTML, React/Vite, Next.js, Vue, and CJK apps.
+- [docs/components/buttons-and-controls.md](https://app-theme.toniclab.ai/docs/components/buttons-and-controls.md)
+- [docs/components/forms-and-validation.md](https://app-theme.toniclab.ai/docs/components/forms-and-validation.md)
+- [docs/components/data-display-and-tables.md](https://app-theme.toniclab.ai/docs/components/data-display-and-tables.md)
+- [docs/components/overlays-and-feedback.md](https://app-theme.toniclab.ai/docs/components/overlays-and-feedback.md)
+- [docs/components/navigation-and-shells.md](https://app-theme.toniclab.ai/docs/components/navigation-and-shells.md)
+- [docs/components/editorial-paper-and-ai.md](https://app-theme.toniclab.ai/docs/components/editorial-paper-and-ai.md)
+
+## 11 Functional Sample Pages (`#/samples/<slug>`)
+- master-maintenance: Vendor Master Listing, Detail, Add/Edit Drawer, Unsaved Guard & Impact Delete Warning
+- header-details: Transactional Purchase Order Header + Dynamic Line Items + Live Math + Paper Print
+- kanban: 5 Signal Columns with Drag & Drop, Mobile Move Menu, WIP Limits & Card Drawer
+- scheduler: Month/Week Calendar + Gantt Resource Timeline with HK Public Holiday Hatching
+- html-editor: WYSIWYG HTML Editor with `/` Slash Commands, Paper Toggle, HTML/MD & AI Rewrite Diff
+- notifications: Pulsing Top-Bar Orb, Action Inbox Drawer, Undo Toasts & Channel Preference Matrix
+- ai-agent-designer: Visual Node-Graph Canvas, Inspector, Policy Validator & Simulated Dry-Run Trace
+- parameter-settings: Multi-Category Settings, Masked Secrets, Test Connection & Sticky Dirty Bar
+- auth-rbac: Sign-In, 2FA OTP, Workspace Switcher & Role x Classification Permission Matrix
+- dashboard-report: KPI Tiles, SVG Sparklines & Funnel, VRAM Capacity Tanks & 3D Flippable Paper Report
+- knowledge-library: Folder Tree, Classification Chips, Locked Request-Access & Split Evidence Reader
+
+## 20 AI UX Scenarios (`#/ai-scenarios/<id>`)
+- AI-01: Grounded RAG Q&A with Inline Claim Verification (`ai-01-grounded-rag-claim-verification`)
+- AI-02: Multi-Doc Comparison & Contradiction Detector (`ai-02-multi-doc-contradiction-detector`)
+- AI-03: Classification-Gated Semantic Search (`ai-03-classification-gated-semantic-search`)
+- AI-04: Executive Briefing & Auto-Report Synthesizer (`ai-04-executive-briefing-synthesizer`)
+- AI-05: Action Approval Deck ("Needs You" Triage) (`ai-05-action-approval-deck`)
+- AI-06: Data Egress & Privacy Shield Monitor (`ai-06-privacy-shield-egress-monitor`)
+- AI-07: Low-Confidence Escalation & Human Handoff (`ai-07-low-confidence-human-handoff`)
+- AI-08: Prompt / Output Audit Trail & Replay Inspector (`ai-08-audit-trail-replay-inspector`)
+- AI-09: Multi-Agent Mission Control & Journey Tracker (`ai-09-multi-agent-mission-journey`)
+- AI-10: Agentic Swarm / Parallel Delegation Monitor (`ai-10-agentic-swarm-parallel-monitor`)
+- AI-11: Visual Agent Routine Composer (`ai-11-visual-agent-routine-composer`)
+- AI-12: AI Tool & MCP Connector Permission Gate (`ai-12-tool-mcp-permission-gate`)
+- AI-13: Inline Editorial Rewrite & EN/ZH Translator (`ai-13-inline-editorial-rewrite-translator`)
+- AI-14: Document-to-Form Structured Extraction (`ai-14-document-to-form-extraction`)
+- AI-15: Natural-Language Table Query & Chart Builder (`ai-15-natural-language-table-query`)
+- AI-16: Smart Scheduler & Conflict Resolution Copilot (`ai-16-smart-scheduler-conflict-resolver`)
+- AI-17: Incident Triage & Root-Cause Copilot (`ai-17-incident-triage-root-cause`)
+- AI-18: Anomaly Detection & Forecast Explainability (`ai-18-anomaly-detection-explainability`)
+- AI-19: Model Gateway Routing, Cost & VRAM Control (`ai-19-model-gateway-vram-routing`)
+- AI-20: Feedback, Memory Promotion & Eval Scorecard (`ai-20-feedback-memory-promotion-eval`)

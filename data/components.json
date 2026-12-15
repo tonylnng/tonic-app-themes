@@ -1,0 +1,131 @@
+{
+  "themeId": "app-theme-1",
+  "groups": [
+    {
+      "id": "buttons-and-controls",
+      "title": "Buttons & Controls",
+      "docPath": "docs/components/buttons-and-controls.md",
+      "reviewTargetId": "app-theme-1-el-buttons-and-controls",
+      "description": "Pill buttons, icon actions, split menus, filter chips, and segmented switches adhering to Signal monochrome primary actions and semantic status actions.",
+      "items": [
+        {
+          "id": "app-theme-1-btn",
+          "name": "Signal Pill Buttons",
+          "summary": "Primary monochrome actions paired with semantic Mint (confirm/safe), Saffron (caution), and Coral (destructive) variants.",
+          "states": ["default", "primary", "yes", "warn", "danger", "ghost", "disabled"],
+          "signalRules": "Use `.is-primary` for the single main action; reserve `.is-danger` strictly for destructive actions inside confirmations.",
+          "html": "<div class=\"app-theme-1-row\">\n  <button class=\"app-theme-1-btn is-primary\">Save Changes</button>\n  <button class=\"app-theme-1-btn\">Secondary</button>\n  <button class=\"app-theme-1-btn is-yes\">Approve</button>\n  <button class=\"app-theme-1-btn is-warn\">Review Needed</button>\n  <button class=\"app-theme-1-btn is-danger-soft\">Delete</button>\n  <button class=\"app-theme-1-btn is-ghost\">Cancel</button>\n  <button class=\"app-theme-1-btn\" disabled>Disabled</button>\n</div>"
+        },
+        {
+          "id": "app-theme-1-seg-chips",
+          "name": "Segmented Controls & Filter Chips",
+          "summary": "Mutually exclusive pill switches and multi-select facet chips with crisp active contrast.",
+          "states": ["default", "active"],
+          "signalRules": "Use segmented controls for 2-5 view switches; use chips for additive filters.",
+          "html": "<div class=\"app-theme-1-row\">\n  <div class=\"app-theme-1-seg\" role=\"group\" aria-label=\"View\">\n    <button class=\"app-theme-1-seg-btn\" aria-pressed=\"true\">Board</button>\n    <button class=\"app-theme-1-seg-btn\" aria-pressed=\"false\">Timeline</button>\n    <button class=\"app-theme-1-seg-btn\" aria-pressed=\"false\">List</button>\n  </div>\n  <button class=\"app-theme-1-chip\" aria-pressed=\"true\">Active</button>\n  <button class=\"app-theme-1-chip\" aria-pressed=\"false\">Needs Review</button>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "forms-and-validation",
+      "title": "Forms & Validation",
+      "docPath": "docs/components/forms-and-validation.md",
+      "reviewTargetId": "app-theme-1-el-forms-and-validation",
+      "description": "Accessible form controls with explicit required markers, inline Saffron impact warnings, Coral error states, switches, sliders, and file dropzones.",
+      "items": [
+        {
+          "id": "app-theme-1-inputs",
+          "name": "Text, Select & Validation States",
+          "summary": "Grouped form fields with clean focus-visible rings (`--live`), inline warnings (`.is-warn`), and error feedback (`.is-invalid`).",
+          "states": ["default", "invalid", "warn", "disabled"],
+          "signalRules": "Never rely on placeholder text alone; always pair `.app-theme-1-label` with `.app-theme-1-hint` or `.app-theme-1-fld-err`.",
+          "html": "<div class=\"app-theme-1-fld\">\n  <label class=\"app-theme-1-label\">Partner Name <span class=\"app-theme-1-req\">*</span></label>\n  <input class=\"app-theme-1-input\" value=\"Tonic Compute HK Ltd\">\n  <span class=\"app-theme-1-hint\">Legal entity name shown on PO headers.</span>\n</div>\n<div class=\"app-theme-1-fld is-invalid\">\n  <label class=\"app-theme-1-label\">Credit Limit (HKD)</label>\n  <input class=\"app-theme-1-input\" value=\"-5000\">\n  <span class=\"app-theme-1-fld-err\">Credit limit must be zero or positive.</span>\n</div>"
+        },
+        {
+          "id": "app-theme-1-toggles-dropzone",
+          "name": "Switches, Range Sliders & Dropzones",
+          "summary": "Interactive boolean toggles, range controls, and dashed upload zones.",
+          "states": ["default", "checked", "drag"],
+          "signalRules": "Switches use Mint (`--yes`) only when active to signify enabled/safe state.",
+          "html": "<label class=\"app-theme-1-switch\">\n  <input type=\"checkbox\" checked>\n  <span class=\"app-theme-1-switch-track\"></span>\n  <span>Enforce local-only PII redaction</span>\n</label>\n<div class=\"app-theme-1-dropzone\">\n  <strong>Drop PDF, DOCX, or CSV files here</strong>\n  <span class=\"app-theme-1-faint\">Max 25 MB · Classified automatically on ingest</span>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "data-display-and-tables",
+      "title": "Data Display & Tables",
+      "docPath": "docs/components/data-display-and-tables.md",
+      "reviewTargetId": "app-theme-1-el-data-display-and-tables",
+      "description": "Signal status pills, data classification badges, agent identity glyphs, KPI tiles, certainty bars, sortable tables, mobile card stacks, and skeleton loaders.",
+      "items": [
+        {
+          "id": "app-theme-1-pills",
+          "name": "Status Pills, Classification & Agent Glyphs",
+          "summary": "Semantic status indicators and 3-tier data sensitivity pills (`Public`, `Internal`, `Confidential`).",
+          "states": ["ok", "warn", "bad", "live", "off"],
+          "signalRules": "Every pill carries an explicit icon or dot plus text label — never convey status by color alone.",
+          "html": "<div class=\"app-theme-1-row\">\n  <span class=\"app-theme-1-stp is-ok\"><i></i>Healthy</span>\n  <span class=\"app-theme-1-stp is-warn\"><i></i>Needs Approval</span>\n  <span class=\"app-theme-1-stp is-bad\"><i></i>Blocked</span>\n  <span class=\"app-theme-1-stp is-live\"><i></i>Running</span>\n  <span class=\"app-theme-1-dc is-public\">Public</span>\n  <span class=\"app-theme-1-dc is-internal\">Internal</span>\n  <span class=\"app-theme-1-dc is-confidential\">Confidential</span>\n</div>"
+        },
+        {
+          "id": "app-theme-1-table-kpi",
+          "name": "KPI Tiles & Responsive Data Table",
+          "summary": "Tabular numeric alignment (`.app-theme-1-num`), bulk action bars, and automatic mobile card-stack conversion under 760px.",
+          "states": ["default", "selected", "skeleton", "empty"],
+          "signalRules": "Attach `data-label` to every `<td>` so `.app-theme-1-table-wrap.is-mobile-cards` transforms cleanly on phones.",
+          "html": "<div class=\"app-theme-1-table-wrap is-mobile-cards\">\n  <table class=\"app-theme-1-table\">\n    <thead><tr><th>Code</th><th>Service</th><th>Status</th><th class=\"app-theme-1-num\">Latency</th></tr></thead>\n    <tbody><tr><td data-label=\"Code\" class=\"app-theme-1-mono\">GW-01</td><td data-label=\"Service\">Node A · vLLM</td><td data-label=\"Status\"><span class=\"app-theme-1-stp is-ok\"><i></i>Online</span></td><td data-label=\"Latency\" class=\"app-theme-1-num\">38 ms</td></tr></tbody>\n  </table>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "overlays-and-feedback",
+      "title": "Overlays & Feedback",
+      "docPath": "docs/components/overlays-and-feedback.md",
+      "reviewTargetId": "app-theme-1-el-overlays-and-feedback",
+      "description": "Inline Signal alerts, Undo toast notifications, slide-over drawers, command palette (`⌘K`), and blast-radius destructive confirmation modals.",
+      "items": [
+        {
+          "id": "app-theme-1-alerts-toasts",
+          "name": "Inline Signal Alerts & Steppers",
+          "summary": "Non-blocking contextual alerts and multi-station journey trackers.",
+          "states": ["ok", "warn", "bad", "live"],
+          "signalRules": "Destructive confirmation dialogs must enumerate blast radius inside `.app-theme-1-modal-impact`.",
+          "html": "<div class=\"app-theme-1-alert is-warn\">\n  <div><strong>Confidential Egress Blocked:</strong> Route requires local vLLM or explicit PII redaction before cloud dispatch.</div>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "navigation-and-shells",
+      "title": "Navigation & Shells",
+      "docPath": "docs/components/navigation-and-shells.md",
+      "reviewTargetId": "app-theme-1-el-navigation-and-shells",
+      "description": "Two standardized responsive shells: Focus Floating Dock (Shell A) and Enterprise Collapsible Sidebar (Shell B), plus breadcrumbs and tabs.",
+      "items": [
+        {
+          "id": "app-theme-1-tabs-crumbs",
+          "name": "Tabs & Breadcrumbs",
+          "summary": "Sky underline indicator for active view tabs and responsive breadcrumb trails.",
+          "states": ["default", "active"],
+          "signalRules": "Use Shell A for AI workspaces and focused tools; use Shell B for deep multi-module ERP/admin suites.",
+          "html": "<div class=\"app-theme-1-tabs\" role=\"tablist\">\n  <button class=\"app-theme-1-tab\" aria-selected=\"true\">Overview</button>\n  <button class=\"app-theme-1-tab\" aria-selected=\"false\">Audit Log</button>\n  <button class=\"app-theme-1-tab\" aria-selected=\"false\">Permissions</button>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "editorial-paper-and-ai",
+      "title": "Editorial Paper & AI Surfaces",
+      "docPath": "docs/components/editorial-paper-and-ai.md",
+      "reviewTargetId": "app-theme-1-el-editorial-paper-and-ai",
+      "description": "Invariant Warm Paper (`#f7f4ec`) artifact sheets, clickable verified/rephrased claim underlines, inline `<ins>`/`<del>` diffs, capacity tanks, and 3D provenance flip.",
+      "items": [
+        {
+          "id": "app-theme-1-paper-card",
+          "name": "Warm Editorial Paper & Claim Verification",
+          "summary": "Long-form AI briefings and citation-backed answers always stay warm paper with serif typography even in dark mode.",
+          "states": ["front", "flipped", "verified", "rephrased"],
+          "signalRules": "Solid mint underlines = direct quote verified; dashed saffron underlines = rephrased or needs check.",
+          "html": "<article class=\"app-theme-1-paper\">\n  <div class=\"app-theme-1-paper-kicker\">Executive Brief · Internal</div>\n  <h3>Q4 Compute Forecast Summary</h3>\n  <p>Local inference capacity covers <span class=\"app-theme-1-claim\">94% of confidential workloads<sup>1</sup></span> while <span class=\"app-theme-1-claim is-rephrased\">cloud bursts remain capped at HK$18k/mo<sup>2</sup></span>.</p>\n</article>"
+        }
+      ]
+    }
+  ]
+}

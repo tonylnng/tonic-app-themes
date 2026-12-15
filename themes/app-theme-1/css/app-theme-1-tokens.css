@@ -1,0 +1,155 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   app-theme-1 · Opus 5.5 "Signal" Design Tokens
+   Origin: tonylnng/aipc-digital-workspace · Opus5.5-Design/source/p1-head.html
+   Law: Colour carries meaning, never decoration.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="dark"] {
+  /* Surface Ladder */
+  --bg: #0b0c0f;
+  --bg2: #0f1014;
+  --s1: #15171c;
+  --s2: #1b1d23;
+  --s3: #23262d;
+  --s4: #2c3038;
+
+  /* Hairlines */
+  --line: rgba(255,255,255,.07);
+  --line2: rgba(255,255,255,.13);
+  --line3: rgba(255,255,255,.24);
+
+  /* Inks */
+  --ink: #f3f1eb;
+  --ink2: #bdbbb4;
+  --ink3: #8a898e;
+
+  /* Semantic Signal Hues */
+  --yes: #43e097;
+  --unsure: #ffbd3a;
+  --no: #ff6b6b;
+  --live: #62d0ff;
+  --yes-t: rgba(67,224,151,.14);
+  --unsure-t: rgba(255,189,58,.14);
+  --no-t: rgba(255,107,107,.14);
+  --live-t: rgba(98,208,255,.13);
+
+  /* Data Classification */
+  --pub: #a9bccf;
+  --int: #b9a8ff;
+  --conf: #ff8aa0;
+
+  /* Invariant Warm Editorial Paper */
+  --paper: #f7f4ec;
+  --paper2: #efeadf;
+  --pink: #1c1b18;
+  --pink2: #5a574f;
+  --pline: #e0dacb;
+  --p-yes: #0d8f57;
+  --p-unsure: #a86d00;
+  --p-hl: #ffe8a3;
+  --p-acc: #d9480f;
+
+  /* Agent Identity Palette */
+  --a-orch: #e9e3d3;
+  --a-res: #3fd0c9;
+  --a-build: #ff9f5a;
+  --a-critic: #ff7a9a;
+  --a-fc: #7aa2ff;
+  --a-sum: #c7a6ff;
+  --a-kev: #ff5bd6;
+  --a-arch: #d9c38f;
+  --a-legal: #8fdcff;
+  --a-you: #f3f1eb;
+
+  /* Optional Per-App Brand Slot (Defaults to Signal Monochrome) */
+  --brand: var(--ink);
+  --brand-ink: var(--bg);
+  --brand-t: color-mix(in srgb, var(--brand) 14%, transparent);
+
+  /* Typography (System-first + CJK-ready) */
+  --display: "Avenir Next","Avenir","Segoe UI Variable Display","Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --text: "Avenir Next","Avenir","Segoe UI Variable Text","Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --serif: "Iowan Old Style","Charter","Palatino Linotype","Book Antiqua","Songti TC","Noto Serif TC",Georgia,serif;
+  --mono: "SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+
+  /* Geometry, Elevation & Motion */
+  --r1: 10px;
+  --r2: 16px;
+  --r3: 22px;
+  --sh: 0 24px 60px -28px rgba(0,0,0,.75);
+  --ease: cubic-bezier(.2,.8,.2,1);
+
+  /* Density Defaults (Comfortable) */
+  --ctrl-h: 38px;
+  --ctrl-h-sm: 30px;
+  --row-h: 44px;
+  --pad-card: 18px;
+  --gap-grid: 16px;
+  --fs-body: 14.5px;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f2f0ea;
+  --bg2: #ebe8e0;
+  --s1: #ffffff;
+  --s2: #f8f6f1;
+  --s3: #efece4;
+  --s4: #e5e1d7;
+
+  --line: rgba(28,24,16,.08);
+  --line2: rgba(28,24,16,.15);
+  --line3: rgba(28,24,16,.28);
+
+  --ink: #17161a;
+  --ink2: #4b4950;
+  --ink3: #66646b;
+
+  --yes: #0d9a5c;
+  --unsure: #b06f00;
+  --no: #d43c3c;
+  --live: #0a7fc0;
+  --yes-t: rgba(13,154,92,.11);
+  --unsure-t: rgba(176,111,0,.11);
+  --no-t: rgba(212,60,60,.1);
+  --live-t: rgba(10,127,192,.1);
+
+  --pub: #52667a;
+  --int: #6a52d6;
+  --conf: #c2405c;
+
+  --a-orch: #6f6650;
+  --a-res: #0e8f89;
+  --a-build: #c85e12;
+  --a-critic: #c8365c;
+  --a-fc: #3a62d6;
+  --a-sum: #7d4fd0;
+  --a-kev: #c4209f;
+  --a-arch: #8b7339;
+  --a-legal: #1f86b8;
+  --a-you: #17161a;
+
+  --sh: 0 24px 60px -30px rgba(40,30,10,.35);
+  color-scheme: light;
+}
+
+[data-density="compact"] {
+  --ctrl-h: 32px;
+  --ctrl-h-sm: 26px;
+  --row-h: 34px;
+  --pad-card: 12px;
+  --gap-grid: 10px;
+  --fs-body: 13.5px;
+}
+
+/* Optional Brand Slot Presets (never collide with Signal semantic hues) */
+[data-brand="teal"] { --brand: #3fd0c9; --brand-ink: #071918; }
+[data-theme="light"][data-brand="teal"] { --brand: #0e8f89; --brand-ink: #ffffff; }
+
+[data-brand="amber"] { --brand: #ff9f5a; --brand-ink: #1f0e02; }
+[data-theme="light"][data-brand="amber"] { --brand: #c85e12; --brand-ink: #ffffff; }
+
+[data-brand="indigo"] { --brand: #8b9dff; --brand-ink: #0a1026; }
+[data-theme="light"][data-brand="indigo"] { --brand: #3a62d6; --brand-ink: #ffffff; }

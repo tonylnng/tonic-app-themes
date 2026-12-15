@@ -1,0 +1,115 @@
+{
+  "themeId": "app-theme-1",
+  "pages": [
+    {
+      "slug": "master-maintenance",
+      "route": "#/samples/master-maintenance",
+      "title": "Master Maintenance",
+      "category": "Core CRUD",
+      "icon": "app-theme-1-i-grid",
+      "reviewTargetId": "app-theme-1-sample-master-maintenance",
+      "summary": "Vendor & AI Partner Master listing with faceted filtering, detail view, add/edit drawer, unsaved-change guard, and impact-aware delete confirmation.",
+      "patterns": ["Sortable Data Table", "Bulk Selection Bar", "Slide-Over Form Drawer", "Unsaved Guard", "Blast-Radius Delete Warning", "Mobile Card Stack"]
+    },
+    {
+      "slug": "header-details",
+      "route": "#/samples/header-details",
+      "title": "Header & Details",
+      "category": "Transactional",
+      "icon": "app-theme-1-i-doc",
+      "reviewTargetId": "app-theme-1-sample-header-details",
+      "summary": "Purchase Order / AI Hardware Requisition combining editable header metadata, workflow stepper, dynamic line-items table, live totals, and paper print view.",
+      "patterns": ["Workflow Stepper", "Header Form + Calendar", "Dynamic Line-Item Grid", "Live Subtotal/Tax Math", "Warm Paper Print Sheet", "Audit Trail"]
+    },
+    {
+      "slug": "kanban",
+      "route": "#/samples/kanban",
+      "title": "Kanban Board",
+      "category": "Workflow",
+      "icon": "app-theme-1-i-kanban",
+      "reviewTargetId": "app-theme-1-sample-kanban",
+      "summary": "5 Signal workflow columns with WIP limit enforcement, drag-and-drop plus touch/keyboard move controls, classification chips, and card detail drawer.",
+      "patterns": ["Drag & Drop Columns", "WIP Limit Alerts", "Mobile Move Menu", "Quick-Add Card", "Classification & Agent Pills"]
+    },
+    {
+      "slug": "scheduler",
+      "route": "#/samples/scheduler",
+      "title": "Scheduler",
+      "category": "Planning",
+      "icon": "app-theme-1-i-calendar",
+      "reviewTargetId": "app-theme-1-sample-scheduler",
+      "summary": "Dual Month/Week Calendar and Gantt Resource Timeline featuring sticky phase labels, Hong Kong holiday hatching, booking modal, and conflict warnings.",
+      "patterns": ["Calendar Grid", "Gantt Resource Timeline", "Holiday Band Hatching", "Double-Booking Warning", "Mobile Agenda View"]
+    },
+    {
+      "slug": "html-editor",
+      "route": "#/samples/html-editor",
+      "title": "User-Friendly HTML Editor",
+      "category": "Content & Authoring",
+      "icon": "app-theme-1-i-edit",
+      "reviewTargetId": "app-theme-1-sample-html-editor",
+      "summary": "WYSIWYG rich editor with slash-command block palette, Warm Paper vs App Surface toggle, sanitized HTML/Markdown source tabs, and inline AI diff rewrite.",
+      "patterns": ["WYSIWYG Toolbar", "Slash / Block Menu", "Warm Paper Surface Toggle", "HTML & Markdown Export", "AI Inline Diff Rewrite"]
+    },
+    {
+      "slug": "notifications",
+      "route": "#/samples/notifications",
+      "title": "Notification Center",
+      "category": "Governance & Alerts",
+      "icon": "app-theme-1-i-bell",
+      "reviewTargetId": "app-theme-1-sample-notifications",
+      "summary": "Live top-bar pulsing Orb, Action Inbox drawer with inline approve/snooze, Undo toast stack, inline banners, and multi-channel routing matrix.",
+      "patterns": ["Pulsing Needs-You Orb", "Action Inbox Drawer", "Undo Toast Stack", "Inline Signal Alerts", "Routing Preference Matrix"]
+    },
+    {
+      "slug": "ai-agent-designer",
+      "route": "#/samples/ai-agent-designer",
+      "title": "AI Agent App Designer",
+      "category": "Agentic Studio",
+      "icon": "app-theme-1-i-flow",
+      "reviewTargetId": "app-theme-1-sample-ai-agent-designer",
+      "summary": "Visual node-graph studio with Trigger/Agent/RAG/Router/Approval nodes, Inspector drawer, live policy validator, and simulated execution trace.",
+      "patterns": ["Interactive Node Canvas", "SVG Bezier Wiring", "Node Inspector Drawer", "Egress Policy Validator", "Dry-Run Step Trace"]
+    },
+    {
+      "slug": "parameter-settings",
+      "route": "#/samples/parameter-settings",
+      "title": "Parameter Settings",
+      "category": "Administration",
+      "icon": "app-theme-1-i-sliders",
+      "reviewTargetId": "app-theme-1-sample-parameter-settings",
+      "summary": "Multi-category workspace parameters with masked secrets, connection testing, JSON override validator, sticky dirty-state bar, and critical-change warning.",
+      "patterns": ["Categorized Nav", "Masked Secrets + Test Ping", "Sticky Dirty-State Bar", "Critical Impact Modal", "Settings Change Audit"]
+    },
+    {
+      "slug": "auth-rbac",
+      "route": "#/samples/auth-rbac",
+      "title": "Auth & RBAC Matrix",
+      "category": "Security & Access",
+      "icon": "app-theme-1-i-lock",
+      "reviewTargetId": "app-theme-1-sample-auth-rbac",
+      "summary": "Sign-in, two-step OTP, and workspace switcher previews alongside Role × Data Classification matrix and access-review confirmation flow.",
+      "patterns": ["Auth Cards", "Two-Step OTP", "Workspace Switcher", "RBAC Clearance Matrix", "Access Review Confirm"]
+    },
+    {
+      "slug": "dashboard-report",
+      "route": "#/samples/dashboard-report",
+      "title": "Executive Dashboard & Paper Report",
+      "category": "Analytics",
+      "icon": "app-theme-1-i-layers",
+      "reviewTargetId": "app-theme-1-sample-dashboard-report",
+      "summary": "KPI summary tiles, pure-SVG trend & funnel charts, VRAM/Quota capacity tanks, Privacy Egress Ledger, and 3D-flippable Warm Paper report.",
+      "patterns": ["KPI Grid", "SVG Sparklines & Funnel", "Capacity Tanks", "Privacy Egress Ledger", "3D Flippable Paper Report"]
+    },
+    {
+      "slug": "knowledge-library",
+      "route": "#/samples/knowledge-library",
+      "title": "Knowledge & File Library",
+      "category": "Knowledge",
+      "icon": "app-theme-1-i-folder",
+      "reviewTargetId": "app-theme-1-sample-knowledge-library",
+      "summary": "Collapsible folder tree, data classification filters, locked confidential access request flow, and split-pane Warm Paper evidence reader.",
+      "patterns": ["Folder Tree", "Classification Filters", "Locked Request-Access Flow", "Split-Pane Paper Reader"]
+    }
+  ]
+}

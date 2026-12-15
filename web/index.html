@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-shell="dock" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tonic App Themes — app-theme-1 (Opus 5.5 Signal)</title>
+  <meta name="description" content="Standardized multi-application UI theme design system (app-theme-1 · Signal), 11 interactive sample pages, and 20 AI UX scenarios.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%230b0c0f'/%3E%3Ccircle cx='14' cy='14' r='10' fill='none' stroke='%23f3f1eb' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='14' r='3.5' fill='%23f3f1eb'/%3E%3Ccircle cx='21' cy='9' r='2.3' fill='%23ffbd3a'/%3E%3Ccircle cx='7' cy='19' r='1.8' fill='%2343e097'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/themes/app-theme-1/css/app-theme-1-all.css">
+  <link rel="stylesheet" href="/showcase.css">
+</head>
+<body class="app-theme-1-body">
+  <a class="app-theme-1-skip" href="#app-theme-1-stage">Skip to content</a>
+  <div id="app-theme-1-sprite-host" aria-hidden="true"></div>
+
+  <div class="app-theme-1-shell">
+    <!-- Shell B: Collapsible Enterprise Sidebar -->
+    <aside class="app-theme-1-sidebar" id="app-theme-1-sidebar" aria-label="Theme Navigation">
+      <div class="app-theme-1-side-head">
+        <a class="app-theme-1-mark" href="#/overview">
+          <svg class="app-theme-1-orbit" viewBox="0 0 28 28" aria-hidden="true">
+            <circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"/>
+            <circle cx="14" cy="14" r="4.2" fill="currentColor"/>
+            <circle cx="23.2" cy="8.6" r="2.6" fill="var(--unsure)"/>
+            <circle cx="5.6" cy="19.8" r="2" fill="var(--yes)"/>
+          </svg>
+          <span class="app-theme-1-side-hide">TONIC SIGNAL</span>
+        </a>
+        <button class="app-theme-1-ibtn is-sm" id="app-theme-1-side-collapse" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg class="app-theme-1-ico is-sm"><use href="#app-theme-1-i-sidebar"/></svg>
+        </button>
+      </div>
+      <div id="app-theme-1-sidebar-nav"></div>
+    </aside>
+    <div class="app-theme-1-side-scrim" id="app-theme-1-side-scrim"></div>
+
+    <div class="app-theme-1-main-col">
+      <header class="app-theme-1-top" id="app-theme-1-top">
+        <button class="app-theme-1-ibtn is-sm app-theme-1-side-burger" id="app-theme-1-side-burger" aria-label="Open navigation">
+          <svg class="app-theme-1-ico"><use href="#app-theme-1-i-menu"/></svg>
+        </button>
+        <a class="app-theme-1-mark" href="#/overview" aria-label="Tonic App Themes Home">
+          <svg class="app-theme-1-orbit" viewBox="0 0 28 28" aria-hidden="true">
+            <circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"/>
+            <circle cx="14" cy="14" r="4.2" fill="currentColor"/>
+            <circle cx="23.2" cy="8.6" r="2.6" fill="var(--unsure)"/>
+            <circle cx="5.6" cy="19.8" r="2" fill="var(--yes)"/>
+          </svg>
+          <span>app-theme-1</span>
+        </a>
+        <nav class="app-theme-1-crumbs" id="app-theme-1-crumbs" aria-label="Breadcrumb"></nav>
+        <div class="app-theme-1-spacer"></div>
+
+        <!-- Live Showcase Controls -->
+        <div class="app-theme-1-sc-controls" id="app-theme-1-sc-controls">
+          <div class="app-theme-1-seg app-theme-1-sc-hide-sm" role="group" aria-label="Shell Switch">
+            <button class="app-theme-1-seg-btn" data-shell-set="dock" aria-pressed="true" title="Focus Floating Dock (Shell A)">Dock</button>
+            <button class="app-theme-1-seg-btn" data-shell-set="sidebar" aria-pressed="false" title="Enterprise Sidebar (Shell B)">Sidebar</button>
+          </div>
+          <select class="app-theme-1-select app-theme-1-sc-mini-sel app-theme-1-sc-hide-md" id="app-theme-1-density-sel" aria-label="UI Density">
+            <option value="comfortable">Comfortable</option>
+            <option value="compact">Compact</option>
+          </select>
+          <select class="app-theme-1-select app-theme-1-sc-mini-sel app-theme-1-sc-hide-md" id="app-theme-1-brand-sel" aria-label="Brand Slot">
+            <option value="mono">Brand: Mono</option>
+            <option value="teal">Brand: Teal</option>
+            <option value="amber">Brand: Amber</option>
+            <option value="indigo">Brand: Indigo</option>
+          </select>
+          <select class="app-theme-1-select app-theme-1-sc-mini-sel app-theme-1-sc-hide-lg" id="app-theme-1-viewport-sel" aria-label="Viewport Preview">
+            <option value="full">View: Full</option>
+            <option value="desktop">Desktop 1280px</option>
+            <option value="tablet">Tablet 834px</option>
+            <option value="mobile">Mobile 390px</option>
+          </select>
+        </div>
+
+        <button class="app-theme-1-shield app-theme-1-sc-hide-sm" id="app-theme-1-shield-btn" title="Data Boundary Status">
+          <svg class="app-theme-1-ico is-sm"><use href="#app-theme-1-i-shield"/></svg>
+          <span>On your network</span>
+        </button>
+
+        <button class="app-theme-1-orb" id="app-theme-1-orb-btn" title="Action Inbox (Needs You)">
+          <span class="app-theme-1-orb-count" id="app-theme-1-orb-count">3</span>
+          <span class="app-theme-1-sc-hide-sm">need you</span>
+        </button>
+
+        <button class="app-theme-1-btn is-sm" id="app-theme-1-review-toggle" title="Toggle Review Comment Pins (R)">
+          <svg class="app-theme-1-ico is-sm"><use href="#app-theme-1-i-pin"/></svg>
+          <span class="app-theme-1-sc-hide-sm">Review</span>
+          <span class="app-theme-1-mono" id="app-theme-1-review-badge">0</span>
+        </button>
+
+        <button class="app-theme-1-ibtn is-sm" id="app-theme-1-cmd-btn" title="Command Palette (Ctrl/Cmd + K)" aria-label="Search commands">
+          <svg class="app-theme-1-ico is-sm"><use href="#app-theme-1-i-search"/></svg>
+        </button>
+
+        <button class="app-theme-1-thsw" id="app-theme-1-theme-btn" role="switch" aria-checked="true" aria-label="Toggle Dark or Light Theme">
+          <span class="app-theme-1-thsw-opt is-active" data-th="dark"><svg class="app-theme-1-ico is-sm"><use href="#app-theme-1-i-moon"/></svg></span>
+          <span class="app-theme-1-thsw-opt" data-th="light"><svg class="app-theme-1-ico is-sm"><use href="#app-theme-1-i-sun"/></svg></span>
+        </button>
+      </header>
+
+      <main class="app-theme-1-stage" id="app-theme-1-stage" tabindex="-1">
+        <div class="app-theme-1-sc-viewport-frame" id="app-theme-1-viewport-frame" data-preview-viewport="full">
+          <div class="app-theme-1-wrap" id="app-theme-1-view-root"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Shell A: Floating Bottom Pill Dock -->
+  <nav class="app-theme-1-dock" id="app-theme-1-dock" aria-label="Primary Places">
+    <a class="app-theme-1-dock-btn" href="#/overview" data-route="overview"><svg class="app-theme-1-ico"><use href="#app-theme-1-i-home"/></svg><span>Overview</span></a>
+    <a class="app-theme-1-dock-btn" href="#/foundations" data-route="foundations"><svg class="app-theme-1-ico"><use href="#app-theme-1-i-palette"/></svg><span>Foundations</span></a>
+    <a class="app-theme-1-dock-btn" href="#/elements" data-route="elements"><svg class="app-theme-1-ico"><use href="#app-theme-1-i-grid"/></svg><span>Elements</span></a>
+    <a class="app-theme-1-dock-btn" href="#/samples/master-maintenance" data-route="samples"><svg class="app-theme-1-ico"><use href="#app-theme-1-i-layers"/></svg><span>Samples (11)</span></a>
+    <a class="app-theme-1-dock-btn" href="#/ai-scenarios" data-route="ai-scenarios"><svg class="app-theme-1-ico"><use href="#app-theme-1-i-sparkles"/></svg><span>AI 20</span></a>
+    <span class="app-theme-1-dock-sep"></span>
+    <button class="app-theme-1-dock-btn" id="app-theme-1-dock-cmd" title="Quick Jump"><kbd class="app-theme-1-kbd">⌘K</kbd></button>
+  </nav>
+
+  <!-- Shared Overlays -->
+  <div class="app-theme-1-scrim" id="app-theme-1-scrim"></div>
+  <div class="app-theme-1-modal" id="app-theme-1-modal" role="dialog" aria-modal="true" aria-hidden="true"></div>
+  <aside class="app-theme-1-drawer" id="app-theme-1-drawer" role="dialog" aria-modal="true" aria-hidden="true"></aside>
+  <div class="app-theme-1-cmd" id="app-theme-1-cmd" role="dialog" aria-modal="true" aria-label="Command Palette"></div>
+  <div class="app-theme-1-toasts" id="app-theme-1-toasts" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

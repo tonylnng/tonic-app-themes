@@ -1,0 +1,33 @@
+{
+  auto_https disable_redirects
+}
+
+https://app-theme-1-web:8443 {
+  tls internal
+  root * /srv/app-theme-1-web
+  encode zstd gzip
+
+  header {
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+  }
+
+  @agent_text path /llms.txt /AGENTS.md /README.md /docs/* /skills/*
+  header @agent_text Access-Control-Allow-Origin "*"
+
+  @json_assets path /manifest.json /tokens/* /data/*
+  header @json_assets Access-Control-Allow-Origin "*"
+
+  @css_assets path /themes/*
+  header @css_assets {
+    Access-Control-Allow-Origin "*"
+    Cache-Control "public, max-age=300"
+  }
+
+  try_files {path} /index.html
+  file_server
+}
+
+http://:8080 {
+  respond /healthz "OK" 200
+}

@@ -1,0 +1,56 @@
+# Co-hosting Compose stack for sharing an existing front-door Caddy proxy on 129.121.94.133
+# that already owns host ports 80 and 443.
+name: app-theme-1
+
+services:
+  app-theme-1-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: app-theme-1-web:latest
+    container_name: app-theme-1-web
+    restart: unless-stopped
+    networks:
+      - app-theme-1-net
+    volumes:
+      - app-theme-1-web-data:/data
+      - app-theme-1-web-config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  app-theme-1-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: app-theme-1-api:latest
+    container_name: app-theme-1-api
+    restart: unless-stopped
+    environment:
+      - REVIEW_PIN=${REVIEW_PIN:-}
+      - API_TLS=true
+      - DATA_DIR=/data
+    networks:
+      - app-theme-1-net
+    volumes:
+      - app-theme-1-api-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8081/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+networks:
+  app-theme-1-net:
+    name: app-theme-1-net
+    driver: bridge
+
+volumes:
+  app-theme-1-web-data:
+    name: app-theme-1-web-data
+  app-theme-1-web-config:
+    name: app-theme-1-web-config
+  app-theme-1-api-data:
+    name: app-theme-1-api-data

@@ -1,0 +1,603 @@
+{
+  "themeId": "app-theme-1",
+  "categories": [
+    "Knowledge & Grounded Reasoning",
+    "Human-in-the-Loop & Governance",
+    "Multi-Agent Orchestration",
+    "Embedded Copilot & Productivity",
+    "Ops, Telemetry & Continuous Learning"
+  ],
+  "scenarios": [
+    {
+      "id": "ai-01",
+      "code": "AI-01",
+      "slug": "ai-01-grounded-rag-claim-verification",
+      "category": "Knowledge & Grounded Reasoning",
+      "title": "Grounded RAG Q&A with Inline Claim Verification",
+      "summary": "Editorial paper response where every factual sentence carries clickable verified or rephrased claim underlines wired directly to source evidence excerpts.",
+      "problem": "Users cannot distinguish hallucinated prose from source-backed facts inside plain LLM chat bubbles.",
+      "anatomy": [
+        "Warm Editorial Paper card (.app-theme-1-paper) for synthesized serif prose",
+        "Inline .app-theme-1-claim spans (solid mint = direct quote, dashed saffron = rephrased)",
+        "Split-pane evidence list highlighting matching source chunk on click",
+        "Classification shield badge on every retrieved source"
+      ],
+      "signalSemantics": {
+        "mint": "Directly verified against source passage",
+        "saffron": "Rephrased synthesis or partial inference needing glance",
+        "coral": "Contradicts or missing source evidence",
+        "paper": "Long-form synthesized reading zone"
+      },
+      "hitlGuardrails": [
+        "Never render uncited assertions as solid mint.",
+        "Preserve source classification ceiling (Public/Internal/Confidential) in footer."
+      ],
+      "responsiveNotes": "Side-by-side answer + evidence on desktop collapses into stacked paper sheet above collapsible evidence drawer at <=760px.",
+      "requiredComponents": ["app-theme-1-paper", "app-theme-1-claim", "app-theme-1-dc", "app-theme-1-stp"],
+      "reviewTargetId": "app-theme-1-ai-01",
+      "htmlPattern": "<article class=\"app-theme-1-paper\"><p>Local DGX throughput meets <span class=\"app-theme-1-claim\">98.4% SLA<sup>1</sup></span>; <span class=\"app-theme-1-claim is-rephrased\">Q2 burst budget stays under HK$14k<sup>2</sup></span>.</p></article>",
+      "jsonContract": { "answerId": "ans-401", "claims": [{ "id": 1, "status": "verified", "sourceId": "doc-12", "excerpt": "..." }] }
+    },
+    {
+      "id": "ai-02",
+      "code": "AI-02",
+      "slug": "ai-02-multi-doc-contradiction-detector",
+      "category": "Knowledge & Grounded Reasoning",
+      "title": "Multi-Doc Comparison & Contradiction Detector",
+      "summary": "Cross-checks two or more policy, vendor, or spec documents and surfaces exact clause deltas and conflicting terms.",
+      "problem": "Reviewers miss subtle discrepancies buried across 50-page procurement agreements or updated SOP revisions.",
+      "anatomy": [
+        "Side-by-side clause alignment table",
+        "Semantic contradiction badges (--no coral for conflicts, --unsure saffron for ambiguity)",
+        "Inline <ins>/<del> delta highlights",
+        "One-click export conflict summary"
+      ],
+      "signalSemantics": {
+        "mint": "Clauses aligned across documents",
+        "saffron": "Ambiguous wording delta",
+        "coral": "Direct numeric or legal contradiction",
+        "sky": "Active inspected clause"
+      },
+      "hitlGuardrails": [
+        "Require human sign-off before accepting AI-proposed reconciliation wording.",
+        "Always display exact page/section numbers from both documents."
+      ],
+      "responsiveNotes": "Two-column clause table stacks into paired comparison cards under 760px.",
+      "requiredComponents": ["app-theme-1-table", "app-theme-1-stp", "app-theme-1-diff"],
+      "reviewTargetId": "app-theme-1-ai-02",
+      "htmlPattern": "<div class=\"app-theme-1-diff\"><del>Net 30 days</del> <ins>Net 45 days (PO Rev B)</ins></div>",
+      "jsonContract": { "docA": "MSA-v2", "docB": "SOW-09", "conflicts": [{ "clause": "SLA Penalty", "severity": "conflict" }] }
+    },
+    {
+      "id": "ai-03",
+      "code": "AI-03",
+      "slug": "ai-03-classification-gated-semantic-search",
+      "category": "Knowledge & Grounded Reasoning",
+      "title": "Classification-Gated Semantic Search",
+      "summary": "Enterprise vector/hybrid search that masks or locks Confidential hits above the user's clearance with an inline Request Access action.",
+      "problem": "Naive enterprise search either leaks restricted snippets or silently hides results without telling users why knowledge appears missing.",
+      "anatomy": [
+        "Search bar + classification filter chips (Public/Internal/Confidential)",
+        "Result cards with .app-theme-1-dc clearance pills and vector match meter",
+        "Locked result card obscuring body while showing safe metadata + Request Access button"
+      ],
+      "signalSemantics": {
+        "mint": "Accessible match within clearance",
+        "saffron": "Pending access approval",
+        "coral": "Clearance restricted / policy block",
+        "sky": "Matched query score bar"
+      },
+      "hitlGuardrails": [
+        "Never leak confidential snippet text in DOM/API for unauthorized viewers.",
+        "Log every access request into audit history with business justification."
+      ],
+      "responsiveNotes": "Filter chips wrap smoothly above single-column search results on mobile.",
+      "requiredComponents": ["app-theme-1-input", "app-theme-1-chip", "app-theme-1-dc", "app-theme-1-btn"],
+      "reviewTargetId": "app-theme-1-ai-03",
+      "htmlPattern": "<div class=\"app-theme-1-panel\"><span class=\"app-theme-1-dc is-confidential\">Confidential</span> <button class=\"app-theme-1-btn is-sm is-warn\">Request Access</button></div>",
+      "jsonContract": { "query": "rack power", "hits": [{ "id": "doc-9", "classification": "confidential", "locked": true }] }
+    },
+    {
+      "id": "ai-04",
+      "code": "AI-04",
+      "slug": "ai-04-executive-briefing-synthesizer",
+      "category": "Knowledge & Grounded Reasoning",
+      "title": "Executive Briefing & Auto-Report Synthesizer",
+      "summary": "Compiles selected telemetry and memos into a 3D-flippable Warm Paper briefing with v1/v2 version diffing and provenance back-of-sheet.",
+      "problem": "Executives distrust black-box auto-generated summaries without visibility into source freshness, revisions, or generation lineage.",
+      "anatomy": [
+        "Source feed checkboxes + Regenerate Brief action",
+        "3D-flippable Warm Editorial Paper report (.app-theme-1-sheet-wrap)",
+        "v1 / v2 / Diff toggle using <ins> and <del> spans",
+        "Back-of-sheet provenance KV grid (model, latency, sources, timestamp)"
+      ],
+      "signalSemantics": {
+        "mint": "Additions in v2 and verified metrics",
+        "saffron": "Stale feed warning or rephrased figure",
+        "coral": "Removed claims in diff view",
+        "paper": "Executive reading surface"
+      },
+      "hitlGuardrails": [
+        "Show exact source timestamps and staleness warnings before export/send.",
+        "Keep provenance metadata inspectable via one-click Flip Sheet."
+      ],
+      "responsiveNotes": "Controls collapse into wrap toolbar; paper sheet reduces horizontal padding at <=760px.",
+      "requiredComponents": ["app-theme-1-sheet-wrap", "app-theme-1-paper", "app-theme-1-kv", "app-theme-1-seg"],
+      "reviewTargetId": "app-theme-1-ai-04",
+      "htmlPattern": "<div class=\"app-theme-1-sheet-wrap\"><div class=\"app-theme-1-sheet-inner\"><article class=\"app-theme-1-sheet-face app-theme-1-paper\">...</article></div></div>",
+      "jsonContract": { "briefId": "br-2026-w50", "version": 2, "sources": ["telemetry", "finance"] }
+    },
+    {
+      "id": "ai-05",
+      "code": "AI-05",
+      "slug": "ai-05-action-approval-deck",
+      "category": "Human-in-the-Loop & Governance",
+      "title": "Action Approval Deck (\"Needs You\" Triage)",
+      "summary": "Focused card-stack triage drawer for reviewing pending AI-proposed emails, calendar changes, and PO approvals with keyboard shortcuts and blast-radius preview.",
+      "problem": "High-volume AI proposals get rubber-stamped when buried inside noisy notification lists without clear impact context.",
+      "anatomy": [
+        "Top-bar pulsing Orb counter (.app-theme-1-orb)",
+        "Progress bar segments (mint done, saffron current)",
+        "Card showing proposed action, certainty meter, Warm Paper preview, and Approve/Edit/Skip actions"
+      ],
+      "signalSemantics": {
+        "mint": "Approved and executed",
+        "saffron": "Needs human decision now",
+        "coral": "Rejected or high-blast-radius flag",
+        "paper": "Outbound draft text preview"
+      },
+      "hitlGuardrails": [
+        "Always display recipient/system blast radius before Approve.",
+        "Support Edit-before-Approve without losing draft context."
+      ],
+      "responsiveNotes": "470px slide-over drawer expands to 100vw full-height sheet on mobile.",
+      "requiredComponents": ["app-theme-1-orb", "app-theme-1-drawer", "app-theme-1-paper", "app-theme-1-bar"],
+      "reviewTargetId": "app-theme-1-ai-05",
+      "htmlPattern": "<div class=\"app-theme-1-panel\"><span class=\"app-theme-1-stp is-warn\"><i></i>Needs Decision</span><div class=\"app-theme-1-row\"><button class=\"app-theme-1-btn is-yes\">Approve</button><button class=\"app-theme-1-btn\">Skip</button></div></div>",
+      "jsonContract": { "queueCount": 3, "item": { "id": "apr-81", "certainty": 0.87, "action": "send_po" } }
+    },
+    {
+      "id": "ai-06",
+      "code": "AI-06",
+      "slug": "ai-06-privacy-shield-egress-monitor",
+      "category": "Human-in-the-Loop & Governance",
+      "title": "Data Egress & Privacy Shield Monitor",
+      "summary": "Real-time network boundary indicator switching between On-Premise vLLM and Cloud API with live PII redaction preview and egress audit ledger.",
+      "problem": "Users sending internal/confidential documents to AI tools rarely know whether bytes stayed on-network or crossed into external cloud providers.",
+      "anatomy": [
+        "Top-bar Privacy Shield pill (.app-theme-1-shield)",
+        "Local vs Cloud route selector",
+        "Live PII redaction preview masking emails/HKID/tokens before cloud egress",
+        "Chronological egress ledger showing Allow/Deny rows"
+      ],
+      "signalSemantics": {
+        "mint": "On local network / safe egress",
+        "saffron": "Cloud egress active with PII redaction",
+        "coral": "Blocked confidential egress attempt",
+        "sky": "Active route test"
+      },
+      "hitlGuardrails": [
+        "Hard-block Confidential payloads to non-approved external hosts.",
+        "Highlight exact redacted tokens so user verifies nothing sensitive escaped."
+      ],
+      "responsiveNotes": "Shield pill collapses text label to icon-only on <=760px while preserving tooltip and drawer trigger.",
+      "requiredComponents": ["app-theme-1-shield", "app-theme-1-dc", "app-theme-1-alert"],
+      "reviewTargetId": "app-theme-1-ai-06",
+      "htmlPattern": "<button class=\"app-theme-1-shield\"><svg class=\"app-theme-1-ico is-sm\"><use href=\"#app-theme-1-i-shield\"/></svg><span>On your network</span></button>",
+      "jsonContract": { "route": "local-vllm", "piiRedacted": true, "classification": "confidential" }
+    },
+    {
+      "id": "ai-07",
+      "code": "AI-07",
+      "slug": "ai-07-low-confidence-human-handoff",
+      "category": "Human-in-the-Loop & Governance",
+      "title": "Low-Confidence Escalation & Human Handoff",
+      "summary": "Automatically pauses AI automation when confidence drops below policy threshold, bundling partial context into a human specialist handoff ticket.",
+      "problem": "Agents forced to answer with low confidence hallucinate plausible-sounding wrong actions.",
+      "anatomy": [
+        "Confidence score gauge vs policy threshold marker",
+        "Automatic Saffron escalation alert banner",
+        "Pre-filled escalation context card (attempted steps, ambiguity reason, specialist routing)",
+        "One-click Hand Off to Human Queue"
+      ],
+      "signalSemantics": {
+        "mint": "Above confidence threshold (>=80%)",
+        "saffron": "Below threshold — escalate to specialist",
+        "coral": "Repeated validation failure",
+        "sky": "Active evaluation check"
+      },
+      "hitlGuardrails": [
+        "Never auto-execute state-mutating tools below policy threshold.",
+        "Preserve full diagnostic bundle so human reviewer never starts from scratch."
+      ],
+      "responsiveNotes": "Single-column escalation summary card works identically on mobile and desktop.",
+      "requiredComponents": ["app-theme-1-bar", "app-theme-1-alert", "app-theme-1-btn"],
+      "reviewTargetId": "app-theme-1-ai-07",
+      "htmlPattern": "<div class=\"app-theme-1-alert is-warn\"><strong>Low Confidence (62% &lt; 80%):</strong> Escalated to Finance Approver with full extraction payload.</div>",
+      "jsonContract": { "confidence": 0.62, "threshold": 0.8, "handoffQueue": "finance-l2" }
+    },
+    {
+      "id": "ai-08",
+      "code": "AI-08",
+      "slug": "ai-08-audit-trail-replay-inspector",
+      "category": "Human-in-the-Loop & Governance",
+      "title": "Prompt / Output Audit Trail & Replay Inspector",
+      "summary": "Chronological, filterable execution timeline inspecting system prompt hash, retrieved chunks, tool calls, latency, token cost, and deterministic replay.",
+      "problem": "When an AI workflow misbehaves in production, engineers lack clean forensic visibility into exact inputs and tool outputs per step.",
+      "anatomy": [
+        "Expandable step timeline with agent glyph badges",
+        "Monospace JSON payload viewer for tool args/results",
+        "Latency & token cost summary chips",
+        "Safe Dry-Run Replay button"
+      ],
+      "signalSemantics": {
+        "mint": "Step succeeded with schema match",
+        "saffron": "Fallback model or retry triggered",
+        "coral": "Tool error or guardrail block",
+        "sky": "Step currently under inspection"
+      },
+      "hitlGuardrails": [
+        "Mask secrets/API keys automatically in replay logs.",
+        "Replay defaults to dry-run read-only mode unless explicitly armed."
+      ],
+      "responsiveNotes": "Timeline metadata pills wrap below step title on narrow viewports.",
+      "requiredComponents": ["app-theme-1-stp", "app-theme-1-mono", "app-theme-1-glyph", "app-theme-1-kv"],
+      "reviewTargetId": "app-theme-1-ai-08",
+      "htmlPattern": "<div class=\"app-theme-1-panel\"><span class=\"app-theme-1-mono\">step_03 · tool:search_kb · 142ms · 410 tok</span></div>",
+      "jsonContract": { "runId": "run-9912", "steps": [{ "step": 1, "tool": "search_kb", "ms": 142, "status": "ok" }] }
+    },
+    {
+      "id": "ai-09",
+      "code": "AI-09",
+      "slug": "ai-09-multi-agent-mission-journey",
+      "category": "Multi-Agent Orchestration",
+      "title": "Multi-Agent Mission Control & Journey Tracker",
+      "summary": "Station-by-station progress metro line (`Research -> Build -> Critic -> Verify`) paired with agent glyphs, critic loop badge, and chronological beat feed.",
+      "problem": "Users watching multi-step AI tasks run for 30+ seconds see only a blank spinner and don't know which specialist agent is acting.",
+      "anatomy": [
+        "Horizontal station stepper (.app-theme-1-journey) with active pulsing sky dot",
+        "Agent color-coded glyph pinned to each station",
+        "Critic loop counter chip (e.g. Rev 2)",
+        "Clickable station beat log revealing details"
+      ],
+      "signalSemantics": {
+        "mint": "Completed station",
+        "sky": "Active working station",
+        "saffron": "Waiting on human gate",
+        "coral": "Stopped / failed station"
+      },
+      "hitlGuardrails": [
+        "Expose live Stop / Pause mission button at top right.",
+        "Show exact reason and retry count whenever Critic sends work back."
+      ],
+      "responsiveNotes": "Journey line scrolls horizontally cleanly with minimum 108px station width on mobile.",
+      "requiredComponents": ["app-theme-1-journey", "app-theme-1-stn", "app-theme-1-glyph"],
+      "reviewTargetId": "app-theme-1-ai-09",
+      "htmlPattern": "<div class=\"app-theme-1-journey\"><div class=\"app-theme-1-stn is-done\"><span class=\"app-theme-1-stn-dot\">1</span><b>Research</b></div></div>",
+      "jsonContract": { "missionId": "m-44", "activeStation": 2, "criticLoops": 1 }
+    },
+    {
+      "id": "ai-10",
+      "code": "AI-10",
+      "slug": "ai-10-agentic-swarm-parallel-monitor",
+      "category": "Multi-Agent Orchestration",
+      "title": "Agentic Swarm / Parallel Delegation Monitor",
+      "summary": "Coordinated fan-out/fan-in dashboard tracking concurrent worker agents, per-worker token budgets, live states, and final synthesis readiness.",
+      "problem": "Parallel subagents run out of budget or stall silently without a single pane tracking concurrency and synthesis readiness.",
+      "anatomy": [
+        "Worker lane cards with unique --a-* agent colors and live status pill",
+        "Per-worker token/time budget meter",
+        "Fan-in synthesis readiness banner",
+        "Individual worker Pause / Kill / Inspect controls"
+      ],
+      "signalSemantics": {
+        "mint": "Worker finished & verified",
+        "sky": "Worker running concurrently",
+        "saffron": "Waiting for message or >80% token budget",
+        "coral": "Errored or killed worker"
+      },
+      "hitlGuardrails": [
+        "Cap live worker count visually and highlight stalled lanes >60s.",
+        "Confirm before killing a running worker with unsaved artifacts."
+      ],
+      "responsiveNotes": "Multi-column worker grid becomes single vertical stack under 760px.",
+      "requiredComponents": ["app-theme-1-glyph", "app-theme-1-bar", "app-theme-1-stp", "app-theme-1-btn"],
+      "reviewTargetId": "app-theme-1-ai-10",
+      "htmlPattern": "<div class=\"app-theme-1-panel\"><span class=\"app-theme-1-glyph\" style=\"--agent-c:var(--a-res)\">R</span> <strong>Research-1</strong> <span class=\"app-theme-1-stp is-live\"><i></i>Working</span></div>",
+      "jsonContract": { "swarmId": "sw-10", "workers": [{ "role": "research-1", "state": "working", "budgetPct": 42 }] }
+    },
+    {
+      "id": "ai-11",
+      "code": "AI-11",
+      "slug": "ai-11-visual-agent-routine-composer",
+      "category": "Multi-Agent Orchestration",
+      "title": "Visual Agent Routine Composer",
+      "summary": "Lightweight node-flow builder allowing teams to insert, reorder, and validate AI routine stops (Triggers, Agents, Approval Gates) without writing YAML.",
+      "problem": "Non-engineering leads struggle to understand or safely adjust multi-step agent routines buried in JSON/YAML configs.",
+      "anatomy": [
+        "Connected workflow nodes with agent glyphs and port connectors",
+        "Inline '+ Insert Approval Gate' or toggle stop switch",
+        "Policy check banner verifying classification safety",
+        "Dry-run simulate button"
+      ],
+      "signalSemantics": {
+        "mint": "Valid connected flow",
+        "saffron": "Human approval gate stop",
+        "coral": "Unconnected branch or policy violation",
+        "sky": "Selected node in inspector"
+      },
+      "hitlGuardrails": [
+        "Prevent publishing routines that lack an approval gate before external writes.",
+        "Highlight disconnected dead-ends immediately."
+      ],
+      "responsiveNotes": "Horizontal routine canvas converts to clean vertical linked stop cards on mobile.",
+      "requiredComponents": ["app-theme-1-node", "app-theme-1-alert", "app-theme-1-btn"],
+      "reviewTargetId": "app-theme-1-ai-11",
+      "htmlPattern": "<div class=\"app-theme-1-row\"><span class=\"app-theme-1-stp is-live\">Trigger</span> -> <span class=\"app-theme-1-stp is-warn\">Approval Gate</span> -> <span class=\"app-theme-1-stp is-ok\">Publish</span></div>",
+      "jsonContract": { "routineId": "rt-weekly", "nodes": ["trigger", "summarize", "approval", "publish"], "valid": true }
+    },
+    {
+      "id": "ai-12",
+      "code": "AI-12",
+      "slug": "ai-12-tool-mcp-permission-gate",
+      "category": "Multi-Agent Orchestration",
+      "title": "AI Tool & MCP Connector Permission Gate",
+      "summary": "Pre-execution consent gate displaying exact MCP/tool scope badges (Read/Write/Egress), dry-run parameter diff, and explicit user authorization.",
+      "problem": "Agents invoking external tools or mutating GitHub/ERP records can cause irreversible damage if permissions aren't scoped and previewed.",
+      "anatomy": [
+        "Connector card with capability badges (Read / Write / External Egress)",
+        "Exact proposed payload / diff preview",
+        "Scope toggle (Allow Once / Allow Session / Deny)",
+        "Execute Action CTA"
+      ],
+      "signalSemantics": {
+        "mint": "Read-only local tool",
+        "saffron": "Write or external network capability requiring consent",
+        "coral": "Blocked or revoked connector",
+        "sky": "Dry-run preview mode"
+      },
+      "hitlGuardrails": [
+        "Default external write scopes to Allow Once, never permanent silent auto-approve.",
+        "Display exact destination host and record IDs."
+      ],
+      "responsiveNotes": "Payload diff wraps cleanly inside horizontal-scroll monospace container on mobile.",
+      "requiredComponents": ["app-theme-1-panel", "app-theme-1-stp", "app-theme-1-mono", "app-theme-1-btn"],
+      "reviewTargetId": "app-theme-1-ai-12",
+      "htmlPattern": "<div class=\"app-theme-1-panel\"><strong>MCP: github.create_pr</strong> <span class=\"app-theme-1-stp is-warn\">Write + Egress</span></div>",
+      "jsonContract": { "tool": "github.create_pr", "scope": "write", "requireApproval": true }
+    },
+    {
+      "id": "ai-13",
+      "code": "AI-13",
+      "slug": "ai-13-inline-editorial-rewrite-translator",
+      "category": "Embedded Copilot & Productivity",
+      "title": "Inline Editorial Rewrite & EN/ZH Translator",
+      "summary": "Context-menu AI editing inside forms and HTML editors offering Tone Shorten, Executive Polish, and EN <-> Traditional Chinese translation with inline <ins>/<del> diffs.",
+      "problem": "Blindly overwriting a user's draft destroys original phrasing and makes subtle translation inaccuracies hard to spot.",
+      "anatomy": [
+        "Action pills (Shorten / Formalize / EN -> 繁體中文)",
+        "Warm Paper diff preview showing exact <del> and <ins> spans",
+        "Accept / Reject / Retry buttons"
+      ],
+      "signalSemantics": {
+        "mint": "Inserted/proposed text (<ins>)",
+        "coral": "Removed text (<del>)",
+        "sky": "AI transform processing",
+        "paper": "Editorial diff reading card"
+      },
+      "hitlGuardrails": [
+        "Never replace user text without explicit Accept.",
+        "Support one-click Undo immediately after acceptance."
+      ],
+      "responsiveNotes": "Action pills stack into a compact horizontal scroll row on phones.",
+      "requiredComponents": ["app-theme-1-paper", "app-theme-1-diff", "app-theme-1-btn"],
+      "reviewTargetId": "app-theme-1-ai-13",
+      "htmlPattern": "<div class=\"app-theme-1-paper app-theme-1-diff\"><del>Old rough sentence.</del> <ins>Clear bilingual executive copy · 清晰的雙語摘要。</ins></div>",
+      "jsonContract": { "mode": "translate_zh_tc", "status": "pending_accept" }
+    },
+    {
+      "id": "ai-14",
+      "code": "AI-14",
+      "slug": "ai-14-document-to-form-extraction",
+      "category": "Embedded Copilot & Productivity",
+      "title": "Document-to-Form Structured Extraction",
+      "summary": "Parses dropped PDFs, receipts, or emails straight into Master or Header/Details fields with per-field confidence badges and uncertain-field highlights.",
+      "problem": "Manual data entry is slow, while blind OCR auto-save introduces silent accounting and tax errors.",
+      "anatomy": [
+        "Upload dropzone + Simulate Drop trigger",
+        "Target form fields marked with Extracted / Low-Confidence badges",
+        "Source snippet tooltip next to highlighted field",
+        "Confirm & Apply to Form action"
+      ],
+      "signalSemantics": {
+        "mint": "High-confidence extraction (>=92%)",
+        "saffron": "Uncertain OCR/parsing — verify before save",
+        "coral": "Missing required value or format mismatch",
+        "sky": "Newly populated field flash"
+      },
+      "hitlGuardrails": [
+        "Flag uncertain currency/date fields in Saffron so operator inspects before posting.",
+        "Keep form dirty state clear until user clicks Save."
+      ],
+      "responsiveNotes": "Dropzone sits above form grid on tablet/mobile.",
+      "requiredComponents": ["app-theme-1-dropzone", "app-theme-1-fld", "app-theme-1-stp"],
+      "reviewTargetId": "app-theme-1-ai-14",
+      "htmlPattern": "<div class=\"app-theme-1-fld is-warn\"><label class=\"app-theme-1-label\">Invoice Total <span class=\"app-theme-1-stp is-warn\">74% Verify</span></label><input class=\"app-theme-1-input\" value=\"48250.00\"></div>",
+      "jsonContract": { "docType": "invoice", "fields": [{ "key": "total", "value": 48250, "confidence": 0.74 }] }
+    },
+    {
+      "id": "ai-15",
+      "code": "AI-15",
+      "slug": "ai-15-natural-language-table-query",
+      "category": "Embedded Copilot & Productivity",
+      "title": "Natural-Language Table Query & Chart Builder",
+      "summary": "Translates plain-English questions into visible, removable Signal filter chips, live sorted table rows, and an inline SVG metric summary.",
+      "problem": "Hidden SQL/filter generation leaves users unsure whether a table is showing all records or a misparsed subset.",
+      "anatomy": [
+        "NL prompt bar + quick preset chips",
+        "Generated removable filter pills showing exact parsed predicates",
+        "Live filtered data table + summary bar chart"
+      ],
+      "signalSemantics": {
+        "sky": "Active AI-parsed filter chip",
+        "mint": "Matched rows count badge",
+        "saffron": "Ambiguous term fallback warning",
+        "coral": "Zero-match or invalid query reset"
+      },
+      "hitlGuardrails": [
+        "Always translate NL queries into transparent, editable UI chips — never run opaque hidden queries.",
+        "Allow single-click Clear All Filters."
+      ],
+      "responsiveNotes": "Query bar stacks cleanly over wrapping predicate chips and mobile cards.",
+      "requiredComponents": ["app-theme-1-input", "app-theme-1-chip", "app-theme-1-table"],
+      "reviewTargetId": "app-theme-1-ai-15",
+      "htmlPattern": "<div class=\"app-theme-1-row\"><span class=\"app-theme-1-chip is-active\">risk = high x</span><span class=\"app-theme-1-chip is-active\">spend &gt; HK$50k x</span></div>",
+      "jsonContract": { "nl": "high risk vendors over 50k", "filters": [{ "field": "risk", "op": "=", "val": "high" }] }
+    },
+    {
+      "id": "ai-16",
+      "code": "AI-16",
+      "slug": "ai-16-smart-scheduler-conflict-resolver",
+      "category": "Embedded Copilot & Productivity",
+      "title": "Smart Scheduler & Conflict Resolution Copilot",
+      "summary": "Detects calendar/holiday/resource collisions and compares ranked AI-proposed time slots with explicit trade-off summaries before rescheduling.",
+      "problem": "Automated calendar assistants that silently move meetings break team commitments and miss local public holidays.",
+      "anatomy": [
+        "Collision alert card showing overlapping tasks/holidays",
+        "2-3 ranked alternative slots with impact deltas",
+        "One-click Apply Slot with instant Undo toast"
+      ],
+      "signalSemantics": {
+        "mint": "Conflict-free optimal slot",
+        "saffron": "Minor trade-off (e.g. near-capacity day)",
+        "coral": "Hard holiday or double-booking conflict",
+        "sky": "Previewed new slot position"
+      },
+      "hitlGuardrails": [
+        "Respect local holiday calendars (e.g. Hong Kong public holidays) automatically.",
+        "Never move a booked event without operator click."
+      ],
+      "responsiveNotes": "Proposal cards stack vertically on mobile with clear time badges.",
+      "requiredComponents": ["app-theme-1-alert", "app-theme-1-panel", "app-theme-1-btn"],
+      "reviewTargetId": "app-theme-1-ai-16",
+      "htmlPattern": "<div class=\"app-theme-1-alert is-bad\"><strong>Conflict:</strong> Overlaps DGX Maintenance &amp; Public Holiday.</div>",
+      "jsonContract": { "conflict": true, "proposals": [{ "slot": "Thu 10:00", "score": 0.96, "tradeoff": "None" }] }
+    },
+    {
+      "id": "ai-17",
+      "code": "AI-17",
+      "slug": "ai-17-incident-triage-root-cause",
+      "category": "Ops, Telemetry & Continuous Learning",
+      "title": "Incident Triage & Root-Cause Copilot",
+      "summary": "Clusters noisy Prometheus/Caddy alerts into ranked root-cause hypotheses with safe read-only diagnostic commands and step-by-step mitigation checklist.",
+      "problem": "On-call operators waste minutes correlating raw container logs across services during live outages.",
+      "anatomy": [
+        "Correlated alert summary header with severity pill",
+        "Ranked hypothesis cards with confidence % and supporting metric evidence",
+        "Copyable read-only CLI check command + mitigation checklist"
+      ],
+      "signalSemantics": {
+        "coral": "Active critical outage",
+        "saffron": "Degraded warning / secondary hypothesis",
+        "mint": "Verified healthy check / resolved item",
+        "sky": "Leading diagnostic hypothesis"
+      },
+      "hitlGuardrails": [
+        "Provide read-only diagnostic commands first; never auto-restart stateful services without confirmation.",
+        "Require explicit checklist tick-off before marking incident resolved."
+      ],
+      "responsiveNotes": "Command snippet scrolls horizontally inside monospace code box without overflowing screen.",
+      "requiredComponents": ["app-theme-1-stp", "app-theme-1-bar", "app-theme-1-check", "app-theme-1-mono"],
+      "reviewTargetId": "app-theme-1-ai-17",
+      "htmlPattern": "<div class=\"app-theme-1-panel\"><span class=\"app-theme-1-stp is-bad\"><i></i>502 Upstream Timeout</span> <code class=\"app-theme-1-mono\">docker logs --tail 50 app-theme-1-api</code></div>",
+      "jsonContract": { "incident": "INC-204", "topHypothesis": { "cause": "TLS cert expired", "confidence": 0.91 } }
+    },
+    {
+      "id": "ai-18",
+      "code": "AI-18",
+      "slug": "ai-18-anomaly-detection-explainability",
+      "category": "Ops, Telemetry & Continuous Learning",
+      "title": "Anomaly Detection & Forecast Explainability",
+      "summary": "Pure-SVG time-series chart with baseline confidence band and clickable Coral anomaly markers opening a 'Why flagged?' attribution breakdown.",
+      "problem": "Forecast charts with unlabelled red dots force analysts to guess what drove a cost or latency spike.",
+      "anatomy": [
+        "Pure-SVG line/area chart with confidence envelope",
+        "Clickable anomaly nodes in Coral (--no)",
+        "'Why flagged?' attribution drawer showing contributing features & z-score"
+      ],
+      "signalSemantics": {
+        "mint": "Within expected baseline envelope",
+        "saffron": "Approaching forecast threshold",
+        "coral": "Statistical anomaly (>3 sigma)",
+        "sky": "Selected data point"
+      },
+      "hitlGuardrails": [
+        "Allow user to mark false positive so model recalibrates baseline.",
+        "Display baseline window and sample size clearly."
+      ],
+      "responsiveNotes": "SVG chart scales fluidly with viewBox; attribution drawer renders below chart on mobile.",
+      "requiredComponents": ["app-theme-1-panel", "app-theme-1-kv", "app-theme-1-stp"],
+      "reviewTargetId": "app-theme-1-ai-18",
+      "htmlPattern": "<div class=\"app-theme-1-panel\"><span class=\"app-theme-1-stp is-bad\"><i></i>+3.8σ Token Spike</span></div>",
+      "jsonContract": { "metric": "egress_tokens", "zScore": 3.8, "drivers": ["batch_pdf_ocr", "retry_loop"] }
+    },
+    {
+      "id": "ai-19",
+      "code": "AI-19",
+      "slug": "ai-19-model-gateway-vram-routing",
+      "category": "Ops, Telemetry & Continuous Learning",
+      "title": "Model Gateway Routing, Cost & VRAM Control",
+      "summary": "Live provider health, route failover switch, and vertical VRAM/token budget capacity tanks modeled directly on AIPC System Infrastructure.",
+      "problem": "Multi-model deployments (Node A/B vLLM + cloud fallback) fail unpredictably when operators cannot see VRAM headroom and route caps.",
+      "anatomy": [
+        "Vertical Capacity Tanks (.app-theme-1-tank) with dashed red threshold line",
+        "Model Route matrix showing classification ceiling, latency, and primary/fallback state",
+        "Interactive failover toggle simulating node degradation"
+      ],
+      "signalSemantics": {
+        "mint": "Local node healthy & under cap",
+        "saffron": "Cloud fallback active or >75% budget",
+        "coral": "Node down or budget cap exceeded",
+        "sky": "Primary active route"
+      },
+      "hitlGuardrails": [
+        "Block automatic failover from local to cloud for Confidential routes.",
+        "Show live cost/1M tokens beside every cloud model."
+      ],
+      "responsiveNotes": "Capacity tanks wrap neatly in flex layout; route table converts to mobile cards.",
+      "requiredComponents": ["app-theme-1-tanks", "app-theme-1-stp", "app-theme-1-switch", "app-theme-1-dc"],
+      "reviewTargetId": "app-theme-1-ai-19",
+      "htmlPattern": "<div class=\"app-theme-1-tank\"><div class=\"app-theme-1-tank-box\"><i style=\"height:64%;background:var(--yes)\"></i></div></div>",
+      "jsonContract": { "nodes": [{ "name": "Node A · vLLM", "vramPct": 64, "status": "ok" }] }
+    },
+    {
+      "id": "ai-20",
+      "code": "AI-20",
+      "slug": "ai-20-feedback-memory-promotion-eval",
+      "category": "Ops, Telemetry & Continuous Learning",
+      "title": "Feedback, Memory Promotion & Eval Scorecard",
+      "summary": "Captures structured thumbs-up/correction feedback, promotes verified conventions across memory scopes (`Session -> Project -> Workspace -> Company`), and tracks eval pass rates.",
+      "problem": "AI assistants repeat the same formatting or domain mistakes unless corrections are curated into governed memory tiers and measured against regressions.",
+      "anatomy": [
+        "Structured feedback & correction widget",
+        "4-tier Memory Scope selector (Session / Project / Workspace / Company)",
+        "Eval scorecard table showing baseline vs new pass-rate delta"
+      ],
+      "signalSemantics": {
+        "mint": "Eval pass / verified memory rule",
+        "saffron": "Proposed rule awaiting admin promotion",
+        "coral": "Eval regression detected",
+        "sky": "Scope tier badge"
+      },
+      "hitlGuardrails": [
+        "Require Admin approval before promoting memory to Workspace or Company level.",
+        "Block promotion if golden eval suite shows regression."
+      ],
+      "responsiveNotes": "Memory scope chips wrap cleanly; eval table shows pass-rate delta prominently.",
+      "requiredComponents": ["app-theme-1-seg", "app-theme-1-stp", "app-theme-1-table", "app-theme-1-btn"],
+      "reviewTargetId": "app-theme-1-ai-20",
+      "htmlPattern": "<div class=\"app-theme-1-panel\"><span class=\"app-theme-1-stp is-ok\"><i></i>Eval 96% (+4%)</span> <button class=\"app-theme-1-btn is-sm is-primary\">Promote to Workspace</button></div>",
+      "jsonContract": { "ruleId": "mem-18", "scope": "project", "evalDelta": "+4.0%" }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Zero-dependency Node 22 ESM Review Comment API
+FROM node:22-alpine
+WORKDIR /app
+
+RUN apk add --no-cache openssl
+
+COPY server ./server
+RUN mkdir -p /data /tmp/app-theme-1-tls
+
+ENV NODE_ENV=production
+ENV API_TLS=true
+ENV API_TLS_PORT=8444
+ENV API_HTTP_PORT=8081
+ENV DATA_DIR=/data
+ENV TLS_DIR=/tmp/app-theme-1-tls
+
+EXPOSE 8444 8081
+CMD ["node", "server/apiServer.mjs"]

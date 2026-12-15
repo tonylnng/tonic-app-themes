@@ -1,0 +1,34 @@
+# Drop-in Caddyfile block when co-hosting app-theme.toniclab.ai on 129.121.94.133
+# alongside an existing Caddy proxy container owning :80 and :443.
+#
+# Deployment commands on 129.121.94.133:
+#   1. cp .env.example .env  # set strong REVIEW_PIN
+#   2. docker compose -f docker-compose.cohost.yml up -d --build
+#   3. docker network connect app-theme-1-net <existing-caddy-proxy-container>
+#   4. Back up front-door Caddyfile, append the block below, validate & reload:
+#      docker exec <existing-caddy-proxy-container> caddy validate --config /etc/caddy/Caddyfile
+#      docker exec <existing-caddy-proxy-container> caddy reload --config /etc/caddy/Caddyfile
+
+app-theme.toniclab.ai {
+  encode zstd gzip
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "SAMEORIGIN"
+    Referrer-Policy "strict-origin-when-cross-origin"
+  }
+
+  @api path /api/*
+  reverse_proxy @api https://app-theme-1-api:8444 {
+    transport http {
+      tls_insecure_skip_verify
+    }
+  }
+
+  reverse_proxy https://app-theme-1-web:8443 {
+    transport http {
+      tls_insecure_skip_verify
+    }
+  }
+}

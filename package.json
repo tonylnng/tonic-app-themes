@@ -1,0 +1,27 @@
+{
+  "name": "tonic-app-themes",
+  "version": "1.0.0",
+  "description": "Standardized multi-application UI theme system (app-theme-1 · Opus 5.5 Signal) with framework-agnostic Vanilla CSS/HTML/ESM components, 11 sample pages, 20 AI UX scenarios, and PIN-protected Review API.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-bundle.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "start:api": "node server/apiServer.mjs",
+    "verify:sync": "node scripts/verify-sync.mjs",
+    "verify:prefix": "node scripts/verify-prefix.mjs",
+    "test": "node scripts/verify-sync.mjs && node scripts/verify-prefix.mjs && node --test server/__tests__/commentsApi.test.mjs"
+  },
+  "keywords": [
+    "design-system",
+    "signal-theme",
+    "opus-5.5",
+    "vanilla-css",
+    "ai-ux-patterns",
+    "app-theme-1"
+  ],
+  "license": "MIT"
+}

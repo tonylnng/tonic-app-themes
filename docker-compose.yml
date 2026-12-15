@@ -1,0 +1,76 @@
+name: app-theme-1
+
+services:
+  app-theme-1-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: app-theme-1-web:latest
+    container_name: app-theme-1-web
+    restart: unless-stopped
+    networks:
+      - app-theme-1-net
+    volumes:
+      - app-theme-1-web-data:/data
+      - app-theme-1-web-config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  app-theme-1-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: app-theme-1-api:latest
+    container_name: app-theme-1-api
+    restart: unless-stopped
+    environment:
+      - REVIEW_PIN=${REVIEW_PIN:-}
+      - API_TLS=true
+      - DATA_DIR=/data
+    networks:
+      - app-theme-1-net
+    volumes:
+      - app-theme-1-api-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8081/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  app-theme-1-proxy:
+    image: caddy:2-alpine
+    container_name: app-theme-1-proxy
+    restart: unless-stopped
+    depends_on:
+      - app-theme-1-web
+      - app-theme-1-api
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    networks:
+      - app-theme-1-net
+    volumes:
+      - ./deploy/Caddyfile.proxy:/etc/caddy/Caddyfile:ro
+      - app-theme-1-proxy-data:/data
+      - app-theme-1-proxy-config:/config
+
+networks:
+  app-theme-1-net:
+    name: app-theme-1-net
+    driver: bridge
+
+volumes:
+  app-theme-1-web-data:
+    name: app-theme-1-web-data
+  app-theme-1-web-config:
+    name: app-theme-1-web-config
+  app-theme-1-api-data:
+    name: app-theme-1-api-data
+  app-theme-1-proxy-data:
+    name: app-theme-1-proxy-data
+  app-theme-1-proxy-config:
+    name: app-theme-1-proxy-config

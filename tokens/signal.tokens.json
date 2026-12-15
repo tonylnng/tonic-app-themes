@@ -1,0 +1,137 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "themeId": "app-theme-1",
+    "codename": "Signal",
+    "origin": "tonylnng/aipc-digital-workspace · Opus 5.5",
+    "version": "1.0.0",
+    "principle": "Colour carries meaning, never decoration."
+  },
+  "color": {
+    "dark": {
+      "bg": { "$type": "color", "$value": "#0b0c0f", "$cssVar": "--bg", "$description": "Primary obsidian canvas background" },
+      "bg2": { "$type": "color", "$value": "#0f1014", "$cssVar": "--bg2", "$description": "Secondary canvas / recessed panel base" },
+      "s1": { "$type": "color", "$value": "#15171c", "$cssVar": "--s1", "$description": "Surface tier 1 (cards, table shell, bars)" },
+      "s2": { "$type": "color", "$value": "#1b1d23", "$cssVar": "--s2", "$description": "Surface tier 2 (elevated controls, popovers, inputs)" },
+      "s3": { "$type": "color", "$value": "#23262d", "$cssVar": "--s3", "$description": "Surface tier 3 (hover states, active pills)" },
+      "s4": { "$type": "color", "$value": "#2c3038", "$cssVar": "--s4", "$description": "Surface tier 4 (track rails, dense badges)" },
+      "line": { "$type": "color", "$value": "rgba(255,255,255,.07)", "$cssVar": "--line", "$description": "Subtle hairline divider" },
+      "line2": { "$type": "color", "$value": "rgba(255,255,255,.13)", "$cssVar": "--line2", "$description": "Standard control border" },
+      "line3": { "$type": "color", "$value": "rgba(255,255,255,.24)", "$cssVar": "--line3", "$description": "Emphasized hover/focus border" },
+      "ink": { "$type": "color", "$value": "#f3f1eb", "$cssVar": "--ink", "$description": "Primary warm ivory ink" },
+      "ink2": { "$type": "color", "$value": "#bdbbb4", "$cssVar": "--ink2", "$description": "Secondary body ink" },
+      "ink3": { "$type": "color", "$value": "#8a898e", "$cssVar": "--ink3", "$description": "Muted caption / eyebrow ink" },
+      "yes": { "$type": "color", "$value": "#43e097", "$cssVar": "--yes", "$description": "Signal Mint: verified, safe, local, complete" },
+      "unsure": { "$type": "color", "$value": "#ffbd3a", "$cssVar": "--unsure", "$description": "Signal Saffron: needs you, warning, pending, cloud egress" },
+      "no": { "$type": "color", "$value": "#ff6b6b", "$cssVar": "--no", "$description": "Signal Coral: blocked, error, destructive, policy violation" },
+      "live": { "$type": "color", "$value": "#62d0ff", "$cssVar": "--live", "$description": "Signal Sky: working now, active focus, focus ring" },
+      "yesT": { "$type": "color", "$value": "rgba(67,224,151,.14)", "$cssVar": "--yes-t", "$description": "Mint translucent fill" },
+      "unsureT": { "$type": "color", "$value": "rgba(255,189,58,.14)", "$cssVar": "--unsure-t", "$description": "Saffron translucent fill" },
+      "noT": { "$type": "color", "$value": "rgba(255,107,107,.14)", "$cssVar": "--no-t", "$description": "Coral translucent fill" },
+      "liveT": { "$type": "color", "$value": "rgba(98,208,255,.13)", "$cssVar": "--live-t", "$description": "Sky translucent fill" },
+      "pub": { "$type": "color", "$value": "#a9bccf", "$cssVar": "--pub", "$description": "Classification: Public" },
+      "int": { "$type": "color", "$value": "#b9a8ff", "$cssVar": "--int", "$description": "Classification: Internal" },
+      "conf": { "$type": "color", "$value": "#ff8aa0", "$cssVar": "--conf", "$description": "Classification: Confidential" }
+    },
+    "light": {
+      "bg": { "$type": "color", "$value": "#f2f0ea", "$cssVar": "--bg", "$description": "Warm alabaster canvas background" },
+      "bg2": { "$type": "color", "$value": "#ebe8e0", "$cssVar": "--bg2", "$description": "Recessed warm stone surface" },
+      "s1": { "$type": "color", "$value": "#ffffff", "$cssVar": "--s1", "$description": "Surface tier 1 (clean white cards)" },
+      "s2": { "$type": "color", "$value": "#f8f6f1", "$cssVar": "--s2", "$description": "Surface tier 2 (warm elevated controls)" },
+      "s3": { "$type": "color", "$value": "#efece4", "$cssVar": "--s3", "$description": "Surface tier 3 (hover & selected chips)" },
+      "s4": { "$type": "color", "$value": "#e5e1d7", "$cssVar": "--s4", "$description": "Surface tier 4 (rail backgrounds)" },
+      "line": { "$type": "color", "$value": "rgba(28,24,16,.08)", "$cssVar": "--line" },
+      "line2": { "$type": "color", "$value": "rgba(28,24,16,.15)", "$cssVar": "--line2" },
+      "line3": { "$type": "color", "$value": "rgba(28,24,16,.28)", "$cssVar": "--line3" },
+      "ink": { "$type": "color", "$value": "#17161a", "$cssVar": "--ink" },
+      "ink2": { "$type": "color", "$value": "#4b4950", "$cssVar": "--ink2" },
+      "ink3": { "$type": "color", "$value": "#66646b", "$cssVar": "--ink3" },
+      "yes": { "$type": "color", "$value": "#0d9a5c", "$cssVar": "--yes" },
+      "unsure": { "$type": "color", "$value": "#b06f00", "$cssVar": "--unsure" },
+      "no": { "$type": "color", "$value": "#d43c3c", "$cssVar": "--no" },
+      "live": { "$type": "color", "$value": "#0a7fc0", "$cssVar": "--live" },
+      "yesT": { "$type": "color", "$value": "rgba(13,154,92,.11)", "$cssVar": "--yes-t" },
+      "unsureT": { "$type": "color", "$value": "rgba(176,111,0,.11)", "$cssVar": "--unsure-t" },
+      "noT": { "$type": "color", "$value": "rgba(212,60,60,.1)", "$cssVar": "--no-t" },
+      "liveT": { "$type": "color", "$value": "rgba(10,127,192,.1)", "$cssVar": "--live-t" },
+      "pub": { "$type": "color", "$value": "#52667a", "$cssVar": "--pub" },
+      "int": { "$type": "color", "$value": "#6a52d6", "$cssVar": "--int" },
+      "conf": { "$type": "color", "$value": "#c2405c", "$cssVar": "--conf" }
+    },
+    "paper": {
+      "paper": { "$type": "color", "$value": "#f7f4ec", "$cssVar": "--paper", "$description": "Invariant warm reading paper surface" },
+      "paper2": { "$type": "color", "$value": "#efeadf", "$cssVar": "--paper2", "$description": "Secondary paper card / badge surface" },
+      "pink": { "$type": "color", "$value": "#1c1b18", "$cssVar": "--pink", "$description": "Paper primary charcoal ink" },
+      "pink2": { "$type": "color", "$value": "#5a574f", "$cssVar": "--pink2", "$description": "Paper secondary ink" },
+      "pline": { "$type": "color", "$value": "#e0dacb", "$cssVar": "--pline", "$description": "Paper hairline border" },
+      "pYes": { "$type": "color", "$value": "#0d8f57", "$cssVar": "--p-yes", "$description": "Paper verified claim accent" },
+      "pUnsure": { "$type": "color", "$value": "#a86d00", "$cssVar": "--p-unsure", "$description": "Paper rephrased / unsure claim accent" },
+      "pHl": { "$type": "color", "$value": "#ffe8a3", "$cssVar": "--p-hl", "$description": "Paper active citation highlight" },
+      "pAcc": { "$type": "color", "$value": "#d9480f", "$cssVar": "--p-acc", "$description": "Paper editorial accent" }
+    },
+    "agentsDark": {
+      "orch": { "$type": "color", "$value": "#e9e3d3", "$cssVar": "--a-orch" },
+      "res": { "$type": "color", "$value": "#3fd0c9", "$cssVar": "--a-res" },
+      "build": { "$type": "color", "$value": "#ff9f5a", "$cssVar": "--a-build" },
+      "critic": { "$type": "color", "$value": "#ff7a9a", "$cssVar": "--a-critic" },
+      "fc": { "$type": "color", "$value": "#7aa2ff", "$cssVar": "--a-fc" },
+      "sum": { "$type": "color", "$value": "#c7a6ff", "$cssVar": "--a-sum" },
+      "kev": { "$type": "color", "$value": "#ff5bd6", "$cssVar": "--a-kev" },
+      "arch": { "$type": "color", "$value": "#d9c38f", "$cssVar": "--a-arch" },
+      "legal": { "$type": "color", "$value": "#8fdcff", "$cssVar": "--a-legal" },
+      "you": { "$type": "color", "$value": "#f3f1eb", "$cssVar": "--a-you" }
+    },
+    "agentsLight": {
+      "orch": { "$type": "color", "$value": "#6f6650", "$cssVar": "--a-orch" },
+      "res": { "$type": "color", "$value": "#0e8f89", "$cssVar": "--a-res" },
+      "build": { "$type": "color", "$value": "#c85e12", "$cssVar": "--a-build" },
+      "critic": { "$type": "color", "$value": "#c8365c", "$cssVar": "--a-critic" },
+      "fc": { "$type": "color", "$value": "#3a62d6", "$cssVar": "--a-fc" },
+      "sum": { "$type": "color", "$value": "#7d4fd0", "$cssVar": "--a-sum" },
+      "kev": { "$type": "color", "$value": "#c4209f", "$cssVar": "--a-kev" },
+      "arch": { "$type": "color", "$value": "#8b7339", "$cssVar": "--a-arch" },
+      "legal": { "$type": "color", "$value": "#1f86b8", "$cssVar": "--a-legal" },
+      "you": { "$type": "color", "$value": "#17161a", "$cssVar": "--a-you" }
+    }
+  },
+  "typography": {
+    "display": { "$type": "fontFamily", "$value": "\"Avenir Next\",\"Avenir\",\"Segoe UI Variable Display\",\"Segoe UI\",\"PingFang TC\",\"Noto Sans TC\",\"Microsoft JhengHei\",system-ui,sans-serif", "$cssVar": "--display" },
+    "text": { "$type": "fontFamily", "$value": "\"Avenir Next\",\"Avenir\",\"Segoe UI Variable Text\",\"Segoe UI\",\"PingFang TC\",\"Noto Sans TC\",\"Microsoft JhengHei\",system-ui,sans-serif", "$cssVar": "--text" },
+    "serif": { "$type": "fontFamily", "$value": "\"Iowan Old Style\",\"Charter\",\"Palatino Linotype\",\"Book Antiqua\",\"Songti TC\",\"Noto Serif TC\",Georgia,serif", "$cssVar": "--serif" },
+    "mono": { "$type": "fontFamily", "$value": "\"SF Mono\",\"JetBrains Mono\",Menlo,Consolas,monospace", "$cssVar": "--mono" }
+  },
+  "radius": {
+    "r1": { "$type": "dimension", "$value": "10px", "$cssVar": "--r1" },
+    "r2": { "$type": "dimension", "$value": "16px", "$cssVar": "--r2" },
+    "r3": { "$type": "dimension", "$value": "22px", "$cssVar": "--r3" }
+  },
+  "shadow": {
+    "dark": { "$type": "shadow", "$value": "0 24px 60px -28px rgba(0,0,0,.75)", "$cssVar": "--sh" },
+    "light": { "$type": "shadow", "$value": "0 24px 60px -30px rgba(40,30,10,.35)", "$cssVar": "--sh" }
+  },
+  "motion": {
+    "ease": { "$type": "cubicBezier", "$value": "cubic-bezier(.2,.8,.2,1)", "$cssVar": "--ease" }
+  },
+  "density": {
+    "comfortable": {
+      "ctrlH": { "$type": "dimension", "$value": "38px", "$cssVar": "--ctrl-h" },
+      "ctrlHSm": { "$type": "dimension", "$value": "30px", "$cssVar": "--ctrl-h-sm" },
+      "rowH": { "$type": "dimension", "$value": "44px", "$cssVar": "--row-h" },
+      "padCard": { "$type": "dimension", "$value": "18px", "$cssVar": "--pad-card" },
+      "gapGrid": { "$type": "dimension", "$value": "16px", "$cssVar": "--gap-grid" },
+      "fsBody": { "$type": "dimension", "$value": "14.5px", "$cssVar": "--fs-body" }
+    },
+    "compact": {
+      "ctrlH": { "$type": "dimension", "$value": "32px", "$cssVar": "--ctrl-h" },
+      "ctrlHSm": { "$type": "dimension", "$value": "26px", "$cssVar": "--ctrl-h-sm" },
+      "rowH": { "$type": "dimension", "$value": "34px", "$cssVar": "--row-h" },
+      "padCard": { "$type": "dimension", "$value": "12px", "$cssVar": "--pad-card" },
+      "gapGrid": { "$type": "dimension", "$value": "10px", "$cssVar": "--gap-grid" },
+      "fsBody": { "$type": "dimension", "$value": "13.5px", "$cssVar": "--fs-body" }
+    }
+  },
+  "breakpoints": {
+    "tablet": { "$type": "dimension", "$value": "1100px" },
+    "mobile": { "$type": "dimension", "$value": "760px" }
+  }
+}
