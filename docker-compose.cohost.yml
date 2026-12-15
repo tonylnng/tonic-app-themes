@@ -1,4 +1,4 @@
-# Co-hosting Compose stack for sharing an existing front-door Caddy proxy on 129.121.94.133
+# Co-hosting Compose stack for sharing an existing front-door Caddy proxy (shootingduel-proxy on 129.121.103.43)
 # that already owns host ports 80 and 443.
 name: app-theme-1
 

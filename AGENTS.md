@@ -83,9 +83,10 @@ Human reviewers pin modification comments directly onto components at `https://a
 
 ## 6. Deployment Summary (`app-theme.toniclab.ai`)
 
-- **Production Host**: `129.121.94.133` (co-hosted using `docker-compose.cohost.yml` + front-door Caddy proxy).
+- **Production Host**: `tony@129.121.103.43` (`/home/tony/app-theme-1`), co-hosted using `docker-compose.cohost.yml` + front-door `shootingduel-proxy` (`/home/tony/shootingduel-app/deploy/Caddyfile.proxy`).
 - **Services**:
   - `app-theme-1-web`: Caddy 2 static container serving `dist/` (`:8443` internal TLS, `:8080/healthz`).
   - `app-theme-1-api`: Zero-dependency Node 22 ESM Review Comment API (`:8444` internal TLS, `:8081/healthz`, persistent volume `app-theme-1-api-data`).
 - **Access Model**: Theme reference, `llms.txt`, `manifest.json`, and `GET /api/comments*` are public; write endpoints (`POST`/`PATCH`/`DELETE`) require `X-Review-Pin` matching `REVIEW_PIN` in `.env`.
+- **Redeploy Command**: `cd ~/app-theme-1 && git pull --ff-only && docker compose -f docker-compose.cohost.yml up -d --build`
 - See [`deploy/README.md`](./deploy/README.md) for full deployment and update commands.

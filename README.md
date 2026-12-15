@@ -43,6 +43,6 @@ REVIEW_PIN=devpin123 API_TLS=false DATA_DIR=/tmp/app-theme-1-data npm run start:
 
 ---
 
-## Deployment (`129.121.94.133` -> `app-theme.toniclab.ai`)
+## Deployment (`129.121.103.43` -> `app-theme.toniclab.ai`)
 
 See [`deploy/README.md`](./deploy/README.md) for standalone (`docker-compose.yml`) and co-hosted (`docker-compose.cohost.yml`) Docker + Caddy 2 deployment instructions.

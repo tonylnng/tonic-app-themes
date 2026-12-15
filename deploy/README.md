@@ -1,8 +1,8 @@
-# Deployment Guide (`app-theme.toniclab.ai` on `129.121.94.133`)
+# Deployment Guide (`app-theme.toniclab.ai` on `129.121.103.43`)
 
 All Docker resources use the **`app-theme-1-`** prefix so multiple themes and TonicLab apps co-exist cleanly on the same host.
 
-## Option A: Co-Hosted Behind Existing Front-Door Caddy (`129.121.94.133`, Recommended)
+## Option A: Co-Hosted Behind Existing Front-Door Caddy (`tony@129.121.103.43`, Recommended)
 
 1. Clone and configure `.env`:
    ```bash
